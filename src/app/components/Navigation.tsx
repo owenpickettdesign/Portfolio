@@ -18,6 +18,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
 
   const onHero = currentPage === 'home';
   const navLinks: { id: Page; label: string }[] = [
+    { id: 'events',      label: 'Events' },
     { id: 'video',       label: 'Video'  },
     { id: 'design',      label: 'Design' },
     { id: 'photography', label: 'Photo'  },

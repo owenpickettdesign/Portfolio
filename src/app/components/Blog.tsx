@@ -1,3 +1,209 @@
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import nickTurkeyTrotPhoto from '../../imports/Nicks_Turkey_Trot_01.jpg';
+import nickTurkeyTrotPhoto2 from '../../imports/Nicks_Turkey_Trot/DSC03149.jpg';
+import nickTurkeyTrotPhoto3 from '../../imports/Nicks_Turkey_Trot/DSC03216.jpg';
+import nickTurkeyTrotPhoto4 from '../../imports/Nicks_Turkey_Trot/DSC03327.jpg';
+import nickTurkeyTrotPhoto5 from '../../imports/Nicks_Turkey_Trot/DSC03484.jpg';
+import nickTurkeyTrotPhoto6 from '../../imports/Nicks_Turkey_Trot/DSC03520.jpg';
+import nickTurkeyTrotPhoto7 from '../../imports/Nicks_Turkey_Trot/DSC03715.jpg';
+import nickTurkeyTrotPhoto8 from '../../imports/Nicks_Turkey_Trot/DSC03779.jpg';
+
+export function EventCoverage({ onNavigateEvent }: { onNavigateEvent: () => void }) {
+  return (
+    <main className="min-h-[calc(100vh-5rem)] px-5 pb-32 pt-36 sm:px-8 lg:px-10 lg:pt-40">
+      <div className="w-full border-t border-ink/10 pt-5">
+        <h1 className="font-display text-5xl font-normal text-ink sm:text-6xl">
+          Event Coverage
+        </h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-ink/65">
+          Photography and video coverage capturing events through both still and motion storytelling.
+        </p>
+
+        <article className="mt-10 w-full sm:max-w-[420px]">
+          <button
+            type="button"
+            onClick={onNavigateEvent}
+            className="group block w-full text-left"
+            aria-label="Open Nick's Turkey Trot event coverage"
+          >
+            <div className="aspect-[3/4] overflow-hidden bg-black">
+              <img
+                src={nickTurkeyTrotPhoto}
+                alt="Event coverage from Nick's Turkey Trot"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+            <h2 className="mt-3 text-sm font-normal text-ink">Nick&apos;s Turkey Trot</h2>
+          </button>
+        </article>
+      </div>
+    </main>
+  );
+}
+
+export function EventDetail({ onBack }: { onBack: () => void }) {
+  const photos = [
+    nickTurkeyTrotPhoto,
+    nickTurkeyTrotPhoto2,
+    nickTurkeyTrotPhoto3,
+    nickTurkeyTrotPhoto4,
+    nickTurkeyTrotPhoto5,
+    nickTurkeyTrotPhoto6,
+    nickTurkeyTrotPhoto7,
+    nickTurkeyTrotPhoto8,
+  ];
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightboxIndex(null);
+      if (event.key === 'ArrowLeft') {
+        setLightboxIndex(index => index === null ? null : (index - 1 + photos.length) % photos.length);
+      }
+      if (event.key === 'ArrowRight') {
+        setLightboxIndex(index => index === null ? null : (index + 1) % photos.length);
+      }
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [lightboxIndex, photos.length]);
+
+  return (
+    <div className="min-h-screen bg-[#f7f6f3]">
+      <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+          <div className="space-y-2">
+            <div className="relative aspect-video w-full bg-black">
+              <iframe
+                src="https://player.vimeo.com/video/1252875064?autopause=0&player_id=0&app_id=58479"
+                className="absolute inset-0 h-full w-full"
+                frameBorder="0"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                title="Nick_Trot_Fuji"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {photos.map((photo, index) => (
+                <button
+                  type="button"
+                  key={photo}
+                  onClick={() => setLightboxIndex(index)}
+                  className="group relative aspect-[4/3] cursor-pointer overflow-hidden"
+                  aria-label={`Open Nick's Turkey Trot photo ${index + 1}`}
+                >
+                  <img
+                    src={photo}
+                    alt={`Nick's Turkey Trot photo coverage ${index + 1}`}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <span className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <aside className="space-y-10 lg:sticky lg:top-28">
+            <button
+              type="button"
+              onClick={onBack}
+              className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-[#111110]/40 transition-colors hover:text-[#111110]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Events
+            </button>
+
+            <div>
+              <h1 className="font-display text-4xl font-normal leading-tight text-[#111110] sm:text-5xl">
+                Nick&apos;s Turkey Trot
+              </h1>
+              <p className="mt-1.5 text-sm tracking-wide text-[#111110]/50">Event Coverage</p>
+            </div>
+
+            <div>
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-[#111110]">About</p>
+              <p className="text-sm leading-relaxed text-[#111110]/60">
+                Photography and video coverage for Nick&apos;s Turkey Trot, documenting the event through both finished motion work and a selected gallery of still images.
+              </p>
+            </div>
+
+            <div>
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-[#111110]">Details</p>
+              <div className="space-y-2 text-sm">
+                <p className="text-[#111110]/70">
+                  <span className="text-[#111110]/40">Role&nbsp;&nbsp;</span>Photography &amp; Video
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      {lightboxIndex !== null && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/96"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Nick's Turkey Trot photo"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(null)}
+            className="absolute right-6 top-5 z-10 text-white/70 hover:text-white"
+            aria-label="Close"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          {photos.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={event => {
+                  event.stopPropagation();
+                  setLightboxIndex(index => index === null ? null : (index - 1 + photos.length) % photos.length);
+                }}
+                className="absolute left-4 z-10 text-white/50 hover:text-white sm:left-8"
+                aria-label="Previous"
+              >
+                <ChevronLeft className="h-8 w-8" />
+              </button>
+              <button
+                type="button"
+                onClick={event => {
+                  event.stopPropagation();
+                  setLightboxIndex(index => index === null ? null : (index + 1) % photos.length);
+                }}
+                className="absolute right-4 z-10 text-white/50 hover:text-white sm:right-8"
+                aria-label="Next"
+              >
+                <ChevronRight className="h-8 w-8" />
+              </button>
+            </>
+          )}
+          <div
+            className="flex max-w-4xl flex-col items-center px-14 sm:px-24"
+            onClick={event => event.stopPropagation()}
+          >
+            <img
+              src={photos[lightboxIndex]}
+              alt={`Nick's Turkey Trot photo coverage ${lightboxIndex + 1}`}
+              className="max-h-[85vh] w-full object-contain"
+            />
+            <p className="mt-4 text-xs tracking-widest text-white/40">
+              {lightboxIndex + 1} / {photos.length}
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Blog() {
   return (
     <main className="min-h-[calc(100vh-5rem)] px-5 pb-32 pt-36 sm:px-8 lg:px-10 lg:pt-40">

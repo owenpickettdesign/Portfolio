@@ -9,15 +9,17 @@ import { ProjectDetail } from './components/ProjectDetail';
 import { PhotoDetail } from './components/PhotoDetail';
 import { VideoDetail } from './components/VideoDetail';
 import { DesignDetail } from './components/DesignDetail';
-import { Blog } from './components/Blog';
+import { Blog, EventCoverage, EventDetail } from './components/Blog';
 import { SiteFooter } from './components/SiteFooter';
 
 export type Page =
   | 'home'
   | 'work'
   | 'video'
+  | 'events'
   | 'photography'
   | 'design'
+  | 'eventdetail'
   | 'about'
   | 'blog'
   | 'contact'
@@ -60,6 +62,8 @@ function App() {
           {page === 'home'        && <Hero />}
           {page === 'work'        && <Work onNavigateProject={(id) => navigate('project', id)} onNavigatePhoto={(id) => navigate('photo', id)} onNavigateVideo={(id) => navigate('videodetail', id)} onNavigateDesign={(id) => navigate('designdetail', id)} initialCategory={workReturnTab} />}
           {page === 'video'       && <Work initialCategory="video" />}
+          {page === 'events'      && <EventCoverage onNavigateEvent={() => navigate('eventdetail')} />}
+          {page === 'eventdetail' && <EventDetail onBack={() => navigate('events')} />}
           {page === 'photography' && <Work initialCategory="photo" />}
           {page === 'design'      && <Work initialCategory="design" />}
           {page === 'about'       && <About />}
