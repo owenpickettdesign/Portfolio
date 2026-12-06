@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { designCollections, type DesignCollection } from './DesignDetail';
 import volleyballPhoto1 from '../../imports/Marymount_Volleyball_01.webp';
 import volleyballPhoto2 from '../../imports/Marymount_Volleyball_02.webp';
@@ -10,13 +10,23 @@ import volleyballPhoto6 from '../../imports/Marymount_Volleyball_06.webp';
 import volleyballPhoto7 from '../../imports/Marymount_Volleyball_07.webp';
 import volleyballPhoto8 from '../../imports/Marymount_Volleyball_08.webp';
 import volleyballPhoto9 from '../../imports/Marymount_Volleyball_09.webp';
-import glenstonePhoto1 from '../../imports/Glenstone_01.webp';
+import nickTurkeyTrotPhoto from '../../imports/Nicks_Turkey_Trot_01.jpg';
+import glenstonePhoto1 from '../../imports/Glenstone/DSC02556.jpg';
+import glenstonePhoto2 from '../../imports/Glenstone/DSC02543.jpg';
+import glenstonePhoto3 from '../../imports/Glenstone/DSC02555.jpg';
+import glenstonePhoto4 from '../../imports/Glenstone/DSC02567.jpg';
+import glenstonePhoto5 from '../../imports/Glenstone/DSC02568.jpg';
+import glenstonePhoto6 from '../../imports/Glenstone/DSC02576.jpg';
+import glenstonePhoto7 from '../../imports/Glenstone/DSC02579.jpg';
+import glenstonePhoto8 from '../../imports/Glenstone/DSC02596.jpg';
 
 interface WorkProps {
   onNavigateProject?: (id: number) => void;
   onNavigatePhoto?: (id: number) => void;
   onNavigateVideo?: (id: number) => void;
   onNavigateDesign?: (id: number) => void;
+  onNavigateEvent?: () => void;
+  onNavigateVolleyball?: () => void;
   initialCategory?: 'all' | 'video' | 'photo' | 'design';
 }
 
@@ -28,6 +38,15 @@ const sectionNames = {
 };
 
 const videos = [
+  {
+    title: "Nick's Turkey Trot",
+    vimeoId: '1252875064',
+    thumbnail: 'https://vumbnail.com/1252875064.jpg',
+    playerAspectRatio: 'aspect-video',
+    description: 'Event coverage for Nick’s Turkey Trot.',
+    role: 'Photography & Video',
+    eventPage: true,
+  },
   {
     title: 'Dancing Dogs',
     vimeoId: '1240089356',
@@ -45,6 +64,7 @@ const videos = [
     description:
       'A visual edit created for the Marymount Men\'s Volleyball team. Inspired by recent popularization in "Sights & Sounds" videos being produced by Division 1 football programs. ',
     role: 'Videographer | Editor',
+    volleyballPage: true,
   },
   {
     title: 'Viral @justnowguy Edit',
@@ -101,7 +121,7 @@ const videos = [
   },
 ];
 
-const volleyballPhotos = [
+export const volleyballPhotos = [
   { src: volleyballPhoto1, alt: 'Marymount volleyball player jumping to serve', caption: "Brady Wiggers 29'" },
   { src: volleyballPhoto2, alt: 'Marymount volleyball practice at the net', caption: "Brady Wiggers 29'" },
   { src: volleyballPhoto3, alt: 'Marymount volleyball player approaching the ball', caption: "Jonny Pickering 27' " },
@@ -115,26 +135,76 @@ const volleyballPhotos = [
 
 const photoFolders = [
   {
+    title: "Nick's Turkey Trot",
+    layout: 'grid',
+    eventPage: true,
+    volleyballPage: false,
+    photos: [
+      {
+        src: nickTurkeyTrotPhoto,
+        alt: "Event photography from Nick's Turkey Trot",
+      },
+    ],
+  },
+  {
     title: 'Marymount Men’s Volleyball',
+    layout: 'grid',
+    eventPage: false,
+    volleyballPage: true,
     photos: volleyballPhotos,
   },
   {
     title: 'Glenstone',
+    layout: 'masonry',
+    eventPage: false,
+    volleyballPage: false,
     photos: [
       {
         src: glenstonePhoto1,
-        alt: 'Flower-covered sculpture at Glenstone beneath a clear blue sky',
-        caption: 'Jeff Koons, Split-Rocker — Glenstone',
+        alt: 'A visitor looking up between the curved walls of a sculpture at Glenstone',
+      },
+      {
+        src: glenstonePhoto2,
+        alt: 'Glenstone pavilions seen through trees and a sunlit meadow',
+      },
+      {
+        src: glenstonePhoto3,
+        alt: 'The curved rust-colored walls of a sculpture against a blue sky',
+      },
+      {
+        src: glenstonePhoto4,
+        alt: 'A woodland walkway leading to a pavilion entrance',
+      },
+      {
+        src: glenstonePhoto5,
+        alt: 'A wide view of the tree-lined walkway and pavilion entrance',
+      },
+      {
+        src: glenstonePhoto6,
+        alt: 'A flower-covered sculpture rising above a meadow',
+      },
+      {
+        src: glenstonePhoto7,
+        alt: 'A close view of a flower-covered sculpture against a blue sky',
+      },
+      {
+        src: glenstonePhoto8,
+        alt: 'A visitor walking beside a pavilion wall in a meadow',
       },
     ],
   },
 ];
 
-export function Work({ initialCategory = 'all' }: WorkProps) {
+export function Work({
+  initialCategory = 'all',
+  onNavigateEvent,
+  onNavigateVolleyball,
+}: WorkProps) {
   const [selectedVideo, setSelectedVideo] = useState<(typeof videos)[number] | null>(null);
   const [selectedPhotoFolder, setSelectedPhotoFolder] = useState<
     (typeof photoFolders)[number] | null
   >(null);
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [selectedDesign, setSelectedDesign] = useState<DesignCollection | null>(null);
 
   useEffect(() => {
@@ -142,9 +212,24 @@ export function Work({ initialCategory = 'all' }: WorkProps) {
 
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setSelectedVideo(null);
-        setSelectedPhotoFolder(null);
-        setSelectedDesign(null);
+        if (selectedPhotoIndex !== null) {
+          setSelectedPhotoIndex(null);
+        } else {
+          setSelectedVideo(null);
+          setSelectedPhotoFolder(null);
+          setSelectedDesign(null);
+        }
+      } else if (selectedPhotoFolder && selectedPhotoIndex !== null) {
+        if (event.key === 'ArrowLeft') {
+          setSelectedPhotoIndex(index =>
+            index === null ? null : (index - 1 + selectedPhotoFolder.photos.length) % selectedPhotoFolder.photos.length,
+          );
+        }
+        if (event.key === 'ArrowRight') {
+          setSelectedPhotoIndex(index =>
+            index === null ? null : (index + 1) % selectedPhotoFolder.photos.length,
+          );
+        }
       }
     };
 
@@ -156,7 +241,7 @@ export function Work({ initialCategory = 'all' }: WorkProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', closeOnEscape);
     };
-  }, [selectedVideo, selectedPhotoFolder, selectedDesign]);
+  }, [selectedVideo, selectedPhotoFolder, selectedPhotoIndex, selectedDesign]);
 
   return (
     <>
@@ -171,7 +256,13 @@ export function Work({ initialCategory = 'all' }: WorkProps) {
               {videos.map(video => (
                 <button
                   key={video.vimeoId}
-                  onClick={() => setSelectedVideo(video)}
+                  onClick={() =>
+                    video.eventPage
+                      ? onNavigateEvent?.()
+                      : video.volleyballPage
+                        ? onNavigateVolleyball?.()
+                        : setSelectedVideo(video)
+                  }
                   className="group text-left"
                   aria-label={`View ${video.title}`}
                 >
@@ -196,9 +287,21 @@ export function Work({ initialCategory = 'all' }: WorkProps) {
               {photoFolders.map(folder => (
                 <button
                   key={folder.title}
-                  onClick={() => setSelectedPhotoFolder(folder)}
+                  onClick={() =>
+                    folder.eventPage
+                      ? onNavigateEvent?.()
+                      : folder.volleyballPage
+                        ? onNavigateVolleyball?.()
+                        : setSelectedPhotoFolder(folder)
+                  }
                   className="group text-left"
-                  aria-label={`Open ${folder.title} photo folder`}
+                  aria-label={
+                    folder.eventPage
+                      ? `View ${folder.title} event coverage`
+                      : folder.volleyballPage
+                        ? `View ${folder.title} event coverage`
+                      : `Open ${folder.title} photo folder`
+                  }
                 >
                   <div className="aspect-[3/4] overflow-hidden bg-black">
                     <img
@@ -315,21 +418,99 @@ export function Work({ initialCategory = 'all' }: WorkProps) {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 py-10 sm:grid-cols-2 lg:grid-cols-3">
-              {selectedPhotoFolder.photos.map(photo => (
-                <figure key={photo.src}>
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    className="h-auto w-full"
-                    loading="lazy"
-                  />
-                  <figcaption className="mt-2 min-h-4 text-[10px] leading-4 text-ink/40">
-                    {photo.caption}
-                  </figcaption>
+            <div
+              className={
+                selectedPhotoFolder.layout === 'masonry'
+                  ? 'columns-1 gap-4 py-10 sm:columns-2 lg:columns-3'
+                  : 'grid grid-cols-1 gap-4 py-10 sm:grid-cols-2 lg:grid-cols-3'
+              }
+            >
+              {selectedPhotoFolder.photos.map((photo, index) => (
+                <figure
+                  key={photo.src}
+                  className={selectedPhotoFolder.layout === 'masonry' ? 'mb-4 break-inside-avoid' : ''}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPhotoIndex(index)}
+                    className="group block w-full cursor-zoom-in text-left"
+                    aria-label={`View ${selectedPhotoFolder.title} photo ${index + 1}`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="h-auto w-full transition-opacity group-hover:opacity-90"
+                      loading="lazy"
+                    />
+                  </button>
                 </figure>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {selectedPhotoFolder && selectedPhotoIndex !== null && (
+        <div
+          className="fixed inset-0 z-[210] flex items-center justify-center bg-black/96"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedPhotoFolder.title} photo ${selectedPhotoIndex + 1} of ${selectedPhotoFolder.photos.length}`}
+          onClick={() => setSelectedPhotoIndex(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setSelectedPhotoIndex(null)}
+            className="absolute right-6 top-5 z-10 text-white/70 hover:text-white"
+            aria-label="Close photo viewer"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          {selectedPhotoFolder.photos.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={event => {
+                  event.stopPropagation();
+                  setSelectedPhotoIndex(index =>
+                    index === null
+                      ? null
+                      : (index - 1 + selectedPhotoFolder.photos.length) %
+                        selectedPhotoFolder.photos.length,
+                  );
+                }}
+                className="absolute left-4 z-10 text-white/50 hover:text-white sm:left-8"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft className="h-8 w-8" />
+              </button>
+              <button
+                type="button"
+                onClick={event => {
+                  event.stopPropagation();
+                  setSelectedPhotoIndex(index =>
+                    index === null ? null : (index + 1) % selectedPhotoFolder.photos.length,
+                  );
+                }}
+                className="absolute right-4 z-10 text-white/50 hover:text-white sm:right-8"
+                aria-label="Next photo"
+              >
+                <ChevronRight className="h-8 w-8" />
+              </button>
+            </>
+          )}
+          <div
+            className="flex max-w-5xl flex-col items-center px-14 sm:px-24"
+            onClick={event => event.stopPropagation()}
+          >
+            <img
+              src={selectedPhotoFolder.photos[selectedPhotoIndex].src}
+              alt={selectedPhotoFolder.photos[selectedPhotoIndex].alt}
+              className="max-h-[85vh] w-full object-contain"
+            />
+            <p className="mt-4 text-xs tracking-widest text-white/40">
+              {selectedPhotoIndex + 1} / {selectedPhotoFolder.photos.length}
+            </p>
           </div>
         </div>
       )}

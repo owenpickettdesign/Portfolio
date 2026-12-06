@@ -2,8 +2,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useState, useEffect } from 'react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { ArrowLeft, ChevronLeft, ChevronRight, Heart, MessageCircle, Bookmark, TrendingUp, Users, Play } from 'lucide-react';
-import img2 from "figma:asset/597487ed7f5837c9e420954596827888af7222b9.webp";
-import img3 from "figma:asset/7bfdd60b803db2c889a496244ef83608293237ef.webp";
+import marymountVolleyballExcellence from '../../imports/Marymount_Volleyball_Excellence.jpg';
+import marymountInfographic from '../../imports/Marymount_Infographic.jpg';
 import img11 from "figma:asset/d0816025e9b1c880f3d72edc99e80863edb030f2.webp";
 import img12 from "figma:asset/12c7523c852ffbe0d43b12bc40225fb42483fd0b.webp";
 import sxswCover from "figma:asset/d259e0d8b34796c16f137f1632a5de8ea8eeb30a.webp";
@@ -82,7 +82,7 @@ const projectGroups: ProjectGroup[] = [
         id: 3,
         title: 'Marymount University Infographic Poster',
         description: 'Large-format informational poster showcasing university statistics and demographics with clear visual hierarchy for display',
-        image: img3,
+        image: marymountInfographic,
       },
     ],
   },
@@ -91,13 +91,13 @@ const projectGroups: ProjectGroup[] = [
     title: 'Sports Graphics',
     description: 'Dynamic athletic designs for Marymount University sports programs',
     color: 'from-orange-600 to-red-700',
-    thumbnail: img2,
+    thumbnail: marymountVolleyballExcellence,
     projects: [
       {
         id: 2,
         title: 'Excellence Volleyball Feature',
         description: 'Multi-panel volleyball program feature highlighting team excellence with modern layout design',
-        image: img2,
+        image: marymountVolleyballExcellence,
       },
     ],
   },

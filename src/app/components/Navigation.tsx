@@ -75,6 +75,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                 className={`text-sm font-normal leading-none transition-opacity duration-300 hover:opacity-40 ${onHero ? 'text-white' : 'text-ink'} ${
                   currentPage === item.id ||
                   (item.id === 'video' && currentPage === 'videodetail') ||
+                  (item.id === 'events' && currentPage === 'eventdetail') ||
                   (item.id === 'photography' && currentPage === 'photo') ||
                   (item.id === 'design' && currentPage === 'designdetail')
                     ? 'line-through'

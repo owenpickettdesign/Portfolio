@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import img2 from "figma:asset/597487ed7f5837c9e420954596827888af7222b9.webp";
-import img3 from "figma:asset/7bfdd60b803db2c889a496244ef83608293237ef.webp";
+import marymountVolleyballExcellence from '../../imports/Marymount_Volleyball_Excellence.jpg';
+import marymountInfographic from '../../imports/Marymount_Infographic.jpg';
 import sxswCover from "figma:asset/d259e0d8b34796c16f137f1632a5de8ea8eeb30a.webp";
 import sxswSchedule from "figma:asset/e4f7d0fc490558d2cd07aef783d4f9a10320f410.webp";
 import sxswMaracas from "figma:asset/fed9f1b4bd6a2be1c636e53589615c3092c01fbf.webp";
@@ -77,7 +77,7 @@ Beyond design execution, I conducted consumer trend research and social listenin
     workItemIds: [2],
     entries: [
       { type: 'image', src: marymountVolleyballFlyer, alt: 'Marymount Men’s Volleyball Fall Tournament flyer' },
-      { type: 'image', src: img2, alt: 'Marymount volleyball excellence feature' },
+      { type: 'image', src: marymountVolleyballExcellence, alt: 'Marymount volleyball excellence feature' },
     ],
     info: {
       about: 'Game-day posters and program features for Marymount University Athletics, built around action photography, bold type, and a consistent team identity.',
@@ -107,11 +107,11 @@ Beyond design execution, I conducted consumer trend research and social listenin
     id: 8,
     title: 'Marymount Infographic',
     subtitle: 'Information Design',
-    cover: img3,
+    cover: marymountInfographic,
     coverType: 'image',
     workItemIds: [3],
     entries: [
-      { type: 'image', src: img3, alt: 'Marymount University infographic poster' },
+      { type: 'image', src: marymountInfographic, alt: 'Marymount University infographic poster' },
     ],
     info: {
       about: 'A large-format informational poster for Marymount University, organizing statistics and demographics through a clear visual hierarchy.',
