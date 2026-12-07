@@ -1,24 +1,17 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { designCollections, type DesignCollection } from './DesignDetail';
-import volleyballPhoto1 from '../../imports/Marymount_Volleyball_01.webp';
-import volleyballPhoto2 from '../../imports/Marymount_Volleyball_02.webp';
+import volleyballCoverPhoto from '../../imports/Marymount_Volleyball_00.jpg';
+import volleyballPhoto1 from '../../imports/Marymount_Volleyball_01.jpg';
+import volleyballPhoto2 from '../../imports/Marymount_Volleyball_02.jpg';
 import volleyballPhoto3 from '../../imports/Marymount_Volleyball_03.webp';
 import volleyballPhoto4 from '../../imports/Marymount_Volleyball_04.webp';
-import volleyballPhoto5 from '../../imports/Marymount_Volleyball_05.webp';
-import volleyballPhoto6 from '../../imports/Marymount_Volleyball_06.webp';
-import volleyballPhoto7 from '../../imports/Marymount_Volleyball_07.webp';
-import volleyballPhoto8 from '../../imports/Marymount_Volleyball_08.webp';
-import volleyballPhoto9 from '../../imports/Marymount_Volleyball_09.webp';
+import volleyballPhoto5 from '../../imports/Marymount_Volleyball_05.jpg';
+import volleyballPhoto6 from '../../imports/Marymount_Volleyball_06.jpg';
+import volleyballPhoto7 from '../../imports/Marymount_Volleyball_07.jpg';
+import volleyballPhoto8 from '../../imports/Marymount_Volleyball_08.jpg';
+import volleyballPhoto9 from '../../imports/Marymount_Volleyball_09.jpg';
 import nickTurkeyTrotPhoto from '../../imports/Nicks_Turkey_Trot_01.jpg';
-import glenstonePhoto1 from '../../imports/Glenstone/DSC02556.jpg';
-import glenstonePhoto2 from '../../imports/Glenstone/DSC02543.jpg';
-import glenstonePhoto3 from '../../imports/Glenstone/DSC02555.jpg';
-import glenstonePhoto4 from '../../imports/Glenstone/DSC02567.jpg';
-import glenstonePhoto5 from '../../imports/Glenstone/DSC02568.jpg';
-import glenstonePhoto6 from '../../imports/Glenstone/DSC02576.jpg';
-import glenstonePhoto7 from '../../imports/Glenstone/DSC02579.jpg';
-import glenstonePhoto8 from '../../imports/Glenstone/DSC02596.jpg';
 
 interface WorkProps {
   onNavigateProject?: (id: number) => void;
@@ -86,6 +79,15 @@ const videos = [
     volleyballPage: true,
   },
   {
+    title: 'Short Hike',
+    vimeoId: '1233082443',
+    thumbnail: 'https://vumbnail.com/1233082443.jpg',
+    playerAspectRatio: 'aspect-video',
+    description:
+      'This project was a personal exploration of cinematic storytelling through the medium of still photography. Created as a “hike show” featuring my girlfriend and me, the edit utilizes a series of carefully composed still shots to simulate the flow and pacing of a video. The primary goal was to test the capabilities of my new Sony ZV-E10, allowing me to practice applying the compositional rules and visual techniques I’ve learned in school to a real-world narrative. By translating the principles of video editing into a static format, this piece serves as a foundational step in my journey to master visual storytelling, bridging the gap between photography and motion design as I continue to refine my craft.',
+    role: 'Videographer | Editor | Actor',
+  },
+  {
     title: 'Viral @justnowguy Edit',
     vimeoId: '1240322806',
     thumbnail: 'https://i.vimeocdn.com/video/2218103437-025da8c2d3c1d58c397ba8683a0c732e671ebef9de0ba79f3f19defa1c6f59a5-d_295x166?region=us',
@@ -129,27 +131,19 @@ const videos = [
       'I often heard complaints about how expensive professional video editing has become, so I set out to prove that high-impact storytelling doesn’t require a high budget. For this project, I created a dynamic edit of Yuto Horigone, one of the world’s top professional skateboarders, using only the free version of CapCut.\n\nThe challenge was to create an edit I was proud of while working without advanced features like full-screen masking, relying instead on basic rectangular and shape-based masking to create focus. I also had to compensate for the lack of professional color-grading tools and limited audio effects, forcing me to rely on creative timing, rhythmic cuts, and sound design to drive the energy of the video.\n\nWhile this edit didn’t aim for viral metrics, it stands as a successful demonstration of creative problem-solving. It proved that with the right approach, you can produce a video that does justice to elite athletic performance without spending a dime on software.',
     role: 'Editing and motion design',
   },
-  {
-    title: 'Short Hike',
-    vimeoId: '1233082443',
-    thumbnail: 'https://vumbnail.com/1233082443.jpg',
-    playerAspectRatio: 'aspect-video',
-    description:
-      'This project was a personal exploration of cinematic storytelling through the medium of still photography. Created as a “hike show” featuring my girlfriend and me, the edit utilizes a series of carefully composed still shots to simulate the flow and pacing of a video. The primary goal was to test the capabilities of my new Sony ZV-E10, allowing me to practice applying the compositional rules and visual techniques I’ve learned in school to a real-world narrative. By translating the principles of video editing into a static format, this piece serves as a foundational step in my journey to master visual storytelling, bridging the gap between photography and motion design as I continue to refine my craft.',
-    role: 'Videographer | Editor | Actor',
-  },
 ];
 
 export const volleyballPhotos = [
-  { src: volleyballPhoto1, alt: 'Marymount volleyball player jumping to serve', caption: "Brady Wiggers 29'" },
-  { src: volleyballPhoto2, alt: 'Marymount volleyball practice at the net', caption: "Brady Wiggers 29'" },
+  { src: volleyballCoverPhoto, alt: 'Marymount volleyball player jumping to set the ball', caption: "Brady Wiggers 29'" },
   { src: volleyballPhoto3, alt: 'Marymount volleyball player approaching the ball', caption: "Jonny Pickering 27' " },
   { src: volleyballPhoto4, alt: 'Marymount volleyball player attacking near the net', caption: "Keenan Henry 29' " },
-  { src: volleyballPhoto5, alt: 'Marymount volleyball player jumping during practice', caption: "Otis Yahn 30'" },
-  { src: volleyballPhoto6, alt: 'Marymount volleyball player moving across the court', caption: "Gordon Campbell 30'" },
-  { src: volleyballPhoto7, alt: 'Marymount volleyball player jumping to attack', caption: "Brady Wiggers 29' " },
+  { src: volleyballPhoto1, alt: 'Marymount volleyball player digging during practice', caption: "Marymount Men's Volleyball 26/27'" },
+  { src: volleyballPhoto2, alt: 'Marymount volleyball player setting the ball overhead', caption: "Marymount Men's Volleyball 26/27'" },
+  { src: volleyballPhoto5, alt: 'Marymount volleyball player smiling during practice', caption: "Marymount Men's Volleyball 26/27'" },
+  { src: volleyballPhoto6, alt: 'Marymount volleyball player attacking at the net', caption: "Marymount Men's Volleyball 26/27'" },
+  { src: volleyballPhoto7, alt: 'Marymount volleyball team jumping during a drill', caption: "Marymount Men's Volleyball 26/27'" },
   { src: volleyballPhoto8, alt: 'Marymount volleyball team gathered during practice', caption: "Marymount Men's Volleyball 26/27'" },
-  { src: volleyballPhoto9, alt: 'Marymount volleyball players on the practice court', caption: "Sam Cook 29'" },
+  { src: volleyballPhoto9, alt: 'Marymount volleyball players lining up during practice', caption: "Marymount Men's Volleyball 26/27'" },
 ];
 
 const photoFolders = [
@@ -172,46 +166,6 @@ const photoFolders = [
     volleyballPage: true,
     photos: volleyballPhotos,
   },
-  {
-    title: 'Glenstone',
-    layout: 'masonry',
-    eventPage: false,
-    volleyballPage: false,
-    photos: [
-      {
-        src: glenstonePhoto1,
-        alt: 'A visitor looking up between the curved walls of a sculpture at Glenstone',
-      },
-      {
-        src: glenstonePhoto2,
-        alt: 'Glenstone pavilions seen through trees and a sunlit meadow',
-      },
-      {
-        src: glenstonePhoto3,
-        alt: 'The curved rust-colored walls of a sculpture against a blue sky',
-      },
-      {
-        src: glenstonePhoto4,
-        alt: 'A woodland walkway leading to a pavilion entrance',
-      },
-      {
-        src: glenstonePhoto5,
-        alt: 'A wide view of the tree-lined walkway and pavilion entrance',
-      },
-      {
-        src: glenstonePhoto6,
-        alt: 'A flower-covered sculpture rising above a meadow',
-      },
-      {
-        src: glenstonePhoto7,
-        alt: 'A close view of a flower-covered sculpture against a blue sky',
-      },
-      {
-        src: glenstonePhoto8,
-        alt: 'A visitor walking beside a pavilion wall in a meadow',
-      },
-    ],
-  },
 ];
 
 export function Work({
@@ -226,6 +180,7 @@ export function Work({
   >(null);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [selectedDesign, setSelectedDesign] = useState<DesignCollection | null>(null);
+  const [editorialPdfIndex, setEditorialPdfIndex] = useState(0);
 
   useEffect(() => {
     if (!selectedVideo && !selectedPhotoFolder && !selectedDesign) return;
@@ -249,6 +204,14 @@ export function Work({
           setSelectedPhotoIndex(index =>
             index === null ? null : (index + 1) % selectedPhotoFolder.photos.length,
           );
+        }
+      } else if (selectedDesign?.id === 10) {
+        const pdfCount = selectedDesign.entries.filter(entry => entry.type === 'pdf').length;
+        if (event.key === 'ArrowLeft') {
+          setEditorialPdfIndex(index => (index - 1 + pdfCount) % pdfCount);
+        }
+        if (event.key === 'ArrowRight') {
+          setEditorialPdfIndex(index => (index + 1) % pdfCount);
         }
       }
     };
@@ -325,7 +288,11 @@ export function Work({
                       : `Open ${folder.title} photo folder`
                   }
                 >
-                  <div className="aspect-[3/4] overflow-hidden bg-black">
+                  <div
+                    className={`overflow-hidden bg-black ${
+                      collection.id === 11 ? 'aspect-[4/3]' : 'aspect-[3/4]'
+                    }`}
+                  >
                     <img
                       src={folder.photos[0].src}
                       alt={folder.photos[0].alt}
@@ -343,23 +310,42 @@ export function Work({
               {designCollections.map(collection => (
                 <button
                   key={collection.id}
-                  onClick={() => setSelectedDesign(collection)}
+                  onClick={() => {
+                    setEditorialPdfIndex(0);
+                    setSelectedDesign(collection);
+                  }}
                   className="group text-left"
                   aria-label={`Open ${collection.title}`}
                 >
                   <div className="aspect-[3/4] overflow-hidden bg-black">
-                    <img
-                      src={collection.cover}
-                      alt={collection.title}
-                      className={`h-full w-full object-cover object-center transition-transform duration-500 ${
-                        collection.id === 2 ? '' : 'group-hover:scale-[1.02]'
-                      }`}
-                      style={
-                        collection.id === 2
-                          ? { transform: 'scale(1.08)', transformOrigin: 'left center' }
-                          : undefined
-                      }
-                    />
+                    {collection.coverType === 'styled' ? (
+                      <div
+                        className="flex h-full w-full items-center justify-center border border-ink/10 px-8 text-center transition-transform duration-500 group-hover:scale-[1.01]"
+                        style={{ backgroundColor: collection.coverStyle?.bg }}
+                      >
+                        <div>
+                          <p className="text-[9px] tracking-[0.22em] uppercase text-ink/45">Outdoor Sculpture Catalog</p>
+                          <h3 className="mt-4 text-xl font-normal leading-tight text-ink sm:text-2xl">
+                            Glenstone
+                          </h3>
+                        </div>
+                      </div>
+                    ) : (
+                      <img
+                        src={collection.cover}
+                        alt={collection.title}
+                        className={`h-full w-full transition-transform duration-500 ${
+                          collection.id === 11
+                            ? 'object-cover object-center'
+                            : `object-cover object-center ${collection.id === 2 ? '' : 'group-hover:scale-[1.02]'}`
+                        }`}
+                        style={
+                          collection.id === 2
+                            ? { transform: 'scale(1.08)', transformOrigin: 'left center' }
+                            : undefined
+                        }
+                      />
+                    )}
                   </div>
                   <h2 className="mt-3 text-sm font-normal text-ink">{collection.title}</h2>
                   {collection.subtitle && (
@@ -556,85 +542,210 @@ export function Work({
               </button>
             </div>
 
-            <div
-              className={`grid ${
-                selectedDesign.entries.length === 1
-                  ? 'items-center gap-6 py-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.75fr)] lg:gap-10 lg:py-8'
-                  : 'gap-10 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)] lg:items-start lg:gap-14'
-              }`}
-            >
-              <div
-                className={
-                  selectedDesign.entries.length === 1
-                    ? 'flex items-center justify-center'
-                    : 'grid grid-cols-1 gap-3 sm:grid-cols-2'
-                }
-              >
-                {selectedDesign.entries.map(entry => (
-                  <figure key={entry.src}>
-                    {entry.type === 'image' ? (
-                      <img
-                        src={entry.src}
-                        alt={entry.alt}
-                        className={
-                          selectedDesign.entries.length === 1
-                            ? 'max-h-[calc(100svh-14rem)] w-full object-contain'
-                            : 'h-auto w-full'
-                        }
-                        loading={selectedDesign.entries.length === 1 ? 'eager' : 'lazy'}
-                      />
-                    ) : (
-                      <iframe
-                        src={entry.src}
-                        title={entry.alt}
-                        className="aspect-[3/4] w-full border-0"
-                      />
-                    )}
-                    <figcaption className="mt-2 text-[10px] leading-4 text-ink/40">
-                      {entry.alt}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+            {selectedDesign.id === 11 ? (
+              <div className="grid gap-10 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)] lg:items-start lg:gap-14">
+                <div className="mx-auto grid w-full max-w-[820px] grid-cols-1 gap-3 sm:grid-cols-2">
+                  {selectedDesign.entries.map(entry => (
+                    <img
+                      key={entry.src}
+                      src={entry.src}
+                      alt={entry.alt}
+                      className="block h-auto w-full"
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
 
-              <div
-                className={`max-w-md ${
-                  selectedDesign.entries.length === 1
-                    ? 'space-y-0 lg:justify-self-start'
-                    : 'lg:sticky lg:top-10'
-                }`}
-              >
-                <h2 className="text-xl font-normal text-ink">{selectedDesign.title}</h2>
-                {selectedDesign.subtitle && (
-                  <p className="mt-1 text-sm text-ink/45">{selectedDesign.subtitle}</p>
-                )}
-                {selectedDesign.info.about && (
-                  <p className={`whitespace-pre-line text-base leading-7 text-ink/65 ${selectedDesign.entries.length === 1 ? 'mt-4' : 'mt-5'}`}>
-                    {selectedDesign.info.about}
-                  </p>
-                )}
-                <div className={`${selectedDesign.entries.length === 1 ? 'mt-5 pt-4' : 'mt-8 pt-5'} space-y-4 border-t border-ink/10`}>
-                  {selectedDesign.info.year && (
-                    <div>
-                      <p className="text-xs text-ink/40">Year</p>
-                      <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.year}</p>
-                    </div>
+                <div className="max-w-md lg:sticky lg:top-10">
+                  <h2 className="text-xl font-normal text-ink">{selectedDesign.title}</h2>
+                  {selectedDesign.subtitle && (
+                    <p className="mt-1 text-sm text-ink/45">{selectedDesign.subtitle}</p>
                   )}
-                  {selectedDesign.info.client && (
-                    <div>
-                      <p className="text-xs text-ink/40">Client</p>
-                      <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.client}</p>
-                    </div>
+                  {selectedDesign.info.about && (
+                    <p className="mt-5 whitespace-pre-line text-base leading-7 text-ink/65">
+                      {selectedDesign.info.about}
+                    </p>
                   )}
-                  {selectedDesign.info.role && (
-                    <div>
-                      <p className="text-xs text-ink/40">Role</p>
-                      <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.role}</p>
-                    </div>
-                  )}
+                  <div className="mt-8 space-y-4 border-t border-ink/10 pt-5">
+                    {selectedDesign.info.year && (
+                      <div>
+                        <p className="text-xs text-ink/40">Year</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.year}</p>
+                      </div>
+                    )}
+                    {selectedDesign.info.role && (
+                      <div>
+                        <p className="text-xs text-ink/40">Role</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.role}</p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : selectedDesign.id === 10 ? (
+              <div className="grid gap-10 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)] lg:items-start lg:gap-14">
+                {(() => {
+                  const pdfEntries = selectedDesign.entries.filter(entry => entry.type === 'pdf');
+                  const mockupEntries = selectedDesign.entries.filter(entry => entry.type === 'image');
+                  const activePdf = pdfEntries[editorialPdfIndex];
+
+                  return (
+                    <>
+                      <div>
+                        <div className="relative mx-auto aspect-video w-[82%] max-w-[820px] overflow-hidden bg-[#eceae4]">
+                          <iframe
+                            src={`${activePdf.src}#toolbar=0&navpanes=0&zoom=75`}
+                            title={activePdf.alt}
+                            className="absolute inset-0 h-full w-full border-0"
+                          />
+                          {pdfEntries.length > 1 && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => setEditorialPdfIndex(index => (index - 1 + pdfEntries.length) % pdfEntries.length)}
+                                className="absolute left-3 top-1/2 z-10 -translate-y-1/2 border border-ink/15 bg-paper/95 p-2 text-ink/60 transition-colors hover:text-ink"
+                                aria-label="Previous PDF"
+                              >
+                                <ChevronLeft className="h-5 w-5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setEditorialPdfIndex(index => (index + 1) % pdfEntries.length)}
+                                className="absolute right-3 top-1/2 z-10 -translate-y-1/2 border border-ink/15 bg-paper/95 p-2 text-ink/60 transition-colors hover:text-ink"
+                                aria-label="Next PDF"
+                              >
+                                <ChevronRight className="h-5 w-5" />
+                              </button>
+                            </>
+                          )}
+                        </div>
+                        <p className="mx-auto w-[82%] max-w-[820px] pt-2 text-xs tracking-wide text-ink/50">
+                          {selectedDesign.id === 11 ? 'Glenstone Catalog' : `Editorial Spread ${editorialPdfIndex + 1} / ${pdfEntries.length}`}
+                        </p>
+
+                        <div className="mx-auto flex w-[82%] max-w-[820px] flex-col gap-3 pt-2">
+                          {mockupEntries.map(entry => (
+                            <img
+                              key={entry.src}
+                              src={entry.src}
+                              alt={entry.alt}
+                              className="block h-auto w-full"
+                              loading="lazy"
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+
+                <div className="max-w-md lg:sticky lg:top-10">
+                  <h2 className="text-xl font-normal text-ink">{selectedDesign.title}</h2>
+                  {selectedDesign.subtitle && (
+                    <p className="mt-1 text-sm text-ink/45">{selectedDesign.subtitle}</p>
+                  )}
+                  {selectedDesign.info.about && (
+                    <p className="mt-5 whitespace-pre-line text-base leading-7 text-ink/65">
+                      {selectedDesign.info.about}
+                    </p>
+                  )}
+                  <div className="mt-8 space-y-4 border-t border-ink/10 pt-5">
+                    {selectedDesign.info.year && (
+                      <div>
+                        <p className="text-xs text-ink/40">Year</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.year}</p>
+                      </div>
+                    )}
+                    {selectedDesign.info.role && (
+                      <div>
+                        <p className="text-xs text-ink/40">Role</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.role}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div
+                className={`grid ${
+                  selectedDesign.entries.length === 1
+                    ? 'items-center gap-6 py-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.75fr)] lg:gap-10 lg:py-8'
+                    : 'gap-10 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)] lg:items-start lg:gap-14'
+                }`}
+              >
+                <div
+                  className={
+                    selectedDesign.entries.length === 1
+                      ? 'flex items-center justify-center'
+                      : 'grid grid-cols-1 gap-3 sm:grid-cols-2'
+                  }
+                >
+                  {selectedDesign.entries.map(entry => (
+                    <figure key={entry.src}>
+                      {entry.type === 'image' ? (
+                        <img
+                          src={entry.src}
+                          alt={entry.alt}
+                          className={
+                            selectedDesign.entries.length === 1
+                              ? 'max-h-[calc(100svh-14rem)] w-full object-contain'
+                              : 'h-auto w-full'
+                          }
+                          loading={selectedDesign.entries.length === 1 ? 'eager' : 'lazy'}
+                        />
+                      ) : (
+                        <iframe
+                          src={entry.src}
+                          title={entry.alt}
+                          className="aspect-[3/4] w-full border-0"
+                        />
+                      )}
+                      <figcaption className="mt-2 text-[10px] leading-4 text-ink/40">
+                        {entry.alt}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+
+                <div
+                  className={`max-w-md ${
+                    selectedDesign.entries.length === 1
+                      ? 'space-y-0 lg:justify-self-start'
+                      : 'lg:sticky lg:top-10'
+                  }`}
+                >
+                  <h2 className="text-xl font-normal text-ink">{selectedDesign.title}</h2>
+                  {selectedDesign.subtitle && (
+                    <p className="mt-1 text-sm text-ink/45">{selectedDesign.subtitle}</p>
+                  )}
+                  {selectedDesign.info.about && (
+                    <p className={`whitespace-pre-line text-base leading-7 text-ink/65 ${selectedDesign.entries.length === 1 ? 'mt-4' : 'mt-5'}`}>
+                      {selectedDesign.info.about}
+                    </p>
+                  )}
+                  <div className={`${selectedDesign.entries.length === 1 ? 'mt-5 pt-4' : 'mt-8 pt-5'} space-y-4 border-t border-ink/10`}>
+                    {selectedDesign.info.year && (
+                      <div>
+                        <p className="text-xs text-ink/40">Year</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.year}</p>
+                      </div>
+                    )}
+                    {selectedDesign.info.client && (
+                      <div>
+                        <p className="text-xs text-ink/40">Client</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.client}</p>
+                      </div>
+                    )}
+                    {selectedDesign.info.role && (
+                      <div>
+                        <p className="text-xs text-ink/40">Role</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.role}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

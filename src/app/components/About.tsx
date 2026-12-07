@@ -15,7 +15,7 @@ const experience = [
   {
     role: 'Graphic Design Intern',
     organization: 'Marymount University Athletics',
-    dates: 'Aug 2025 — Nov 2025',
+    dates: 'Aug 2025 — Present',
     details: [
       'Designed graphics for athletic teams, game promotions, and social media.',
       'Collaborated with athletes and staff to maintain a consistent visual identity across platforms.',
@@ -33,7 +33,7 @@ const experience = [
   {
     role: 'Freelance Graphic Designer',
     organization: 'Berkshire Hathaway',
-    dates: 'Jan 2020 — Present',
+    dates: 'Jan 2020 — 2023',
     details: [
       'Create promotional flyers, social graphics, and marketing materials for real estate listings.',
       'Maintain consistent visual branding tailored to each listing and target audience.',

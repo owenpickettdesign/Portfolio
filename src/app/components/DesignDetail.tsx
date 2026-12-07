@@ -13,6 +13,21 @@ import vitamixQuiet from '../../imports/Screenshot_2026-10-05_at_2.08.45_PM.webp
 import vitamixBonAppetit from '../../imports/Screenshot_2026-10-05_at_2.07.06_PM.webp';
 import vitamixHospitalKitchens from '../../imports/Vitamix_Hospital_Kitchens.webp';
 import marymountVolleyballFlyer from '../../imports/Marymount_Mens_Volleyball_Tournament.webp';
+import lemonMockup1 from '../../imports/editorial-layout-series/Lemon_Miso_Tofu_Mockup_1.jpg';
+import lemonMockup2 from '../../imports/editorial-layout-series/Lemon_Miso_Tofu_Mockup_2.jpg';
+import lemonMockup3 from '../../imports/editorial-layout-series/Lemon_Miso_Tofu_Mockup_3.jpg';
+import lemonSpread1 from '../../imports/editorial-layout-series/Lemon_Miso_Tofu_Spread_1.pdf';
+import lemonSpread3 from '../../imports/editorial-layout-series/Lemon_Miso_Tofu_Spread_3.pdf';
+import lemonSpread4 from '../../imports/editorial-layout-series/Lemon_Miso_Tofu_Spread_4.pdf';
+import glenstoneMockupCover from '../../imports/Glenstone_Mockup_2.jpg';
+import glenstoneMockup3 from '../../imports/Glenstone_Mockup_3.jpg';
+import glenstoneMockup4 from '../../imports/Glenstone_Mockup_4.jpg';
+import glenstoneMockup5 from '../../imports/Glenstone_Mockup_5.jpg';
+import glenstoneMockup6 from '../../imports/Glenstone_Mockup_6.jpg';
+import glenstoneMockup7 from '../../imports/Glenstone_Mockup_7.jpg';
+import glenstoneMockup8 from '../../imports/Glenstone_Mockup_8.jpg';
+import glenstoneMockupLast from '../../imports/Glenstone_Mockup_Last.jpg';
+import glenstoneMagazineMockup from '../../imports/Glenstone_Magazine_Mockup.png';
 
 export interface DesignEntry {
   type: 'image' | 'pdf';
@@ -39,7 +54,70 @@ export interface DesignCollection {
   };
 }
 
-export const designCollections: DesignCollection[] = [
+const designCollectionsBase: DesignCollection[] = [
+  {
+    id: 11,
+    title: 'Glenstone Sculpture Catalog',
+    subtitle: 'Outdoor Sculpture Catalog',
+    cover: glenstoneMagazineMockup,
+    coverType: 'image',
+    workItemIds: [],
+    entries: [
+      { type: 'image', src: glenstoneMockupLast, alt: 'Glenstone Outdoor Sculpture Catalog — Final spread' },
+      { type: 'image', src: glenstoneMockupCover, alt: 'Glenstone Outdoor Sculpture Catalog — Cover spread' },
+      { type: 'image', src: glenstoneMockup3, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 1' },
+      { type: 'image', src: glenstoneMockup4, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 2' },
+      { type: 'image', src: glenstoneMockup5, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 3' },
+      { type: 'image', src: glenstoneMockup6, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 4' },
+      { type: 'image', src: glenstoneMockup7, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 5' },
+      { type: 'image', src: glenstoneMockup8, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 6' },
+    ],
+    info: {
+      about: `Designed an 8-page catalog for Glenstone Museum’s outdoor sculpture collection as a practical trail guide for visitors. The piece uses a disciplined typographic hierarchy and generous spacing to create a calm, architectural visual system consistent with Glenstone’s restrained identity.
+
+The catalog organizes sculpture entries, wayfinding, visitation practicalities, and original trail mapping across a compact 5.5 × 8.5-inch format.`,
+      year: '2025',
+      client: 'Glenstone Museum (Student Project)',
+      role: 'Publication & Information Design',
+      highlights: [
+        'Developed an 8-page, self-cover 5.5 × 8.5-inch catalog.',
+        'Built a consistent artist, title, year, location, and note hierarchy.',
+        'Designed an original numbered trail map and wayfinding system.',
+        'Included visitor practicalities such as hours, admission, and guided walks.',
+        'Applied a clear grid and parent-page system throughout the catalog.',
+      ],
+    },
+  },
+  {
+    id: 10,
+    title: 'Editorial Layout Series',
+    subtitle: 'Publication Design',
+    cover: lemonMockup3,
+    coverType: 'image',
+    workItemIds: [],
+    entries: [
+      { type: 'image', src: lemonMockup3, alt: 'Lemon Miso Tofu With Broccoli — Editorial Layout 3 mockup' },
+      { type: 'pdf', src: lemonSpread1, alt: 'Lemon Miso Tofu With Broccoli — Original Spread 1' },
+      { type: 'image', src: lemonMockup2, alt: 'Lemon Miso Tofu With Broccoli — Editorial Layout 2 mockup' },
+      { type: 'pdf', src: lemonSpread3, alt: 'Lemon Miso Tofu With Broccoli — Original Spread 2' },
+      { type: 'image', src: lemonMockup1, alt: 'Lemon Miso Tofu With Broccoli — Editorial Layout 1 mockup' },
+      { type: 'pdf', src: lemonSpread4, alt: 'Lemon Miso Tofu With Broccoli — Original Spread 3' },
+    ],
+    info: {
+      about: `Designed a series of three unique editorial magazine spreads using the same source content while exploring different approaches to visual hierarchy, typography, and composition. Each spread was developed within a structured grid system and focused on creating a clear reading experience through scale, contrast, alignment, imagery, and white space.
+
+The project began with concept development, research, and thumbnail sketches before progressing to full-size layout studies and digital production in Adobe InDesign. Each composition uses a limited typography palette and grid-based structure to create cohesive yet distinct visual systems.`,
+      year: '2025',
+      role: 'Editorial & Publication Design',
+      highlights: [
+        'Created three visually distinct two-page editorial layouts.',
+        'Built each spread with a clear information hierarchy and reader flow.',
+        'Explored typographic systems, visual hierarchy, and grid-based composition.',
+        'Produced full-color print-ready spreads for publication.',
+        'Prepared according to CMYK and 300 PPI print specifications.',
+      ],
+    },
+  },
   {
     id: 3,
     title: 'Vitamix Commercial',
@@ -119,6 +197,13 @@ Beyond design execution, I conducted consumer trend research and social listenin
       client: 'Marymount University',
     },
   },
+];
+
+export const designCollections: DesignCollection[] = [
+  ...designCollectionsBase.filter(collection => collection.id === 11),
+  ...designCollectionsBase.filter(collection => collection.id === 3),
+  ...designCollectionsBase.filter(collection => collection.id === 10),
+  ...designCollectionsBase.filter(collection => ![11, 3, 10].includes(collection.id)),
 ];
 
 // ─── Lightbox ─────────────────────────────────────────────────────────────────
@@ -220,6 +305,7 @@ interface DesignDetailProps {
 export function DesignDetail({ collectionId, onBack }: DesignDetailProps) {
   const collection = designCollections.find(c => c.id === collectionId);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [editorialPdfIndex, setEditorialPdfIndex] = useState(0);
 
   if (!collection) {
     return (
@@ -317,7 +403,106 @@ export function DesignDetail({ collectionId, onBack }: DesignDetailProps) {
 
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
-      {isSingleEntry ? (
+      {collection.id === 11 ? (
+        <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.05 }}
+              className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+            >
+              {entries.map((entry, index) => (
+                <button
+                  key={entry.src}
+                  type="button"
+                  onClick={() => setLightboxIndex(index)}
+                  className="block w-full overflow-hidden bg-[#eceae4] text-left"
+                  aria-label={`Open ${entry.alt}`}
+                >
+                  <img
+                    src={entry.src}
+                    alt={entry.alt}
+                    className="block h-auto w-full"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                  />
+                </button>
+              ))}
+            </motion.div>
+            {projectInfo}
+          </div>
+        </div>
+      ) : collection.id === 10 ? (
+        (() => {
+          const pdfEntries = entries.filter(entry => entry.type === 'pdf');
+          const mockupEntries = entries.filter(entry => entry.type === 'image');
+          const activePdf = pdfEntries[editorialPdfIndex];
+
+          return (
+            <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
+              <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.05 }}
+                >
+                  <div className="relative mb-10 overflow-hidden border border-[#111110]/10 bg-[#eceae4]">
+                    <iframe
+                      src={`${activePdf.src}#toolbar=0&navpanes=0&zoom=75`}
+                      title={activePdf.alt}
+                      className="block aspect-[16/10] w-full border-0"
+                    />
+                    {pdfEntries.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setEditorialPdfIndex(index => (index - 1 + pdfEntries.length) % pdfEntries.length)}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 border border-[#111110]/15 bg-[#f7f6f3]/95 p-2 text-[#111110]/60 transition-colors hover:text-[#111110]"
+                          aria-label="Previous spread"
+                        >
+                          <ChevronLeft className="h-5 w-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditorialPdfIndex(index => (index + 1) % pdfEntries.length)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 border border-[#111110]/15 bg-[#f7f6f3]/95 p-2 text-[#111110]/60 transition-colors hover:text-[#111110]"
+                          aria-label="Next spread"
+                        >
+                          <ChevronRight className="h-5 w-5" />
+                        </button>
+                      </>
+                    )}
+                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#f7f6f3]/95 px-3 py-1 text-[9px] tracking-[0.18em] uppercase text-[#111110]/50">
+                      {collection.id === 11 ? 'Glenstone Catalog' : `Spread ${editorialPdfIndex + 1} / ${pdfEntries.length}`}
+                    </div>
+                  </div>
+
+                  <div className="space-y-5">
+                    {mockupEntries.map((entry, index) => (
+                      <button
+                        key={entry.src}
+                        type="button"
+                        onClick={() => setLightboxIndex(entries.indexOf(entry))}
+                        className="group block w-full overflow-hidden bg-[#eceae4] text-left"
+                        aria-label={`Open ${entry.alt}`}
+                      >
+                        <img
+                          src={entry.src}
+                          alt={entry.alt}
+                          className="block w-full transition-transform duration-700 group-hover:scale-[1.01]"
+                          loading={index === 0 ? 'eager' : 'lazy'}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+
+                {projectInfo}
+              </div>
+            </div>
+          );
+        })()
+      ) : isSingleEntry ? (
         <div className="px-6 pb-12 pt-32 sm:px-10 lg:px-12">
           <div className="mx-auto flex max-w-[1600px] flex-col items-center gap-10">
             <motion.div
