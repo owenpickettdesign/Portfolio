@@ -288,11 +288,7 @@ export function Work({
                       : `Open ${folder.title} photo folder`
                   }
                 >
-                  <div
-                    className={`overflow-hidden bg-black ${
-                      collection.id === 11 ? 'aspect-[4/3]' : 'aspect-[3/4]'
-                    }`}
-                  >
+                  <div className="aspect-[3/4] overflow-hidden bg-black">
                     <img
                       src={folder.photos[0].src}
                       alt={folder.photos[0].alt}
