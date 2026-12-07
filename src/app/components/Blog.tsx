@@ -30,7 +30,7 @@ export function EventCoverage({
           Event Coverage
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-ink/65">
-          Photography and video coverage capturing events through both still and motion storytelling.
+          Recap films and edited photo galleries for events, shot and delivered as a complete package.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -77,7 +77,7 @@ export function EventCoverage({
   );
 }
 
-export function EventDetail({ onBack, backLabel = 'Events' }: EventDetailProps) {
+export function EventDetail({ onBack, backLabel = 'Event Coverage' }: EventDetailProps) {
   const photos = [
     nickTurkeyTrotPhoto,
     nickTurkeyTrotPhoto3,
@@ -168,13 +168,13 @@ export function EventDetail({ onBack, backLabel = 'Events' }: EventDetailProps) 
               <h1 className="font-display text-4xl font-normal leading-tight text-[#111110] sm:text-5xl">
                 Nick&apos;s Turkey Trot
               </h1>
-              <p className="mt-1.5 text-sm tracking-wide text-[#111110]/50">Event Coverage</p>
+              <p className="mt-1.5 text-sm tracking-wide text-[#111110]/50">November 2026 · <a href="https://www.instagram.com/nickarrington/" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-60">@nickarrington</a></p>
             </div>
 
             <div>
               <p className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-[#111110]">About</p>
               <p className="text-sm leading-relaxed text-[#111110]/60">
-                Photography and video coverage for Nick&apos;s Turkey Trot, documenting the event through both finished motion work and a selected gallery of still images.
+                Nick&apos;s Turkey Trot + STJ Halfrox Challenge is a community run hosted by Nick Arrington at The St. James in Springfield, Virginia, featuring a 2-mile run/walk open to all levels. I photographed and filmed the event, delivering a recap film and a gallery of over 100 edited photos.
               </p>
             </div>
 
@@ -183,6 +183,18 @@ export function EventDetail({ onBack, backLabel = 'Events' }: EventDetailProps) 
               <div className="space-y-2 text-sm">
                 <p className="text-[#111110]/70">
                   <span className="text-[#111110]/40">Role&nbsp;&nbsp;</span>Photography &amp; Video
+                </p>
+                <p className="text-[#111110]/70">
+                  <span className="text-[#111110]/40">Client&nbsp;&nbsp;</span><a href="https://www.instagram.com/nickarrington/" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-60">@nickarrington</a>
+                </p>
+                <p className="text-[#111110]/70">
+                  <span className="text-[#111110]/40">Date&nbsp;&nbsp;</span>November 2026
+                </p>
+                <p className="text-[#111110]/70">
+                  <span className="text-[#111110]/40">Location&nbsp;&nbsp;</span>Springfield, VA
+                </p>
+                <p className="text-[#111110]/70">
+                  <span className="text-[#111110]/40">Deliverables&nbsp;&nbsp;</span>Recap film, over 100 edited photos
                 </p>
               </div>
             </div>
@@ -251,7 +263,7 @@ export function EventDetail({ onBack, backLabel = 'Events' }: EventDetailProps) 
   );
 }
 
-export function MarymountDetail({ onBack, backLabel = 'Events' }: EventDetailProps) {
+export function MarymountDetail({ onBack, backLabel = 'Event Coverage' }: EventDetailProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const photoColumns = [
     volleyballPhotos.filter((_, index) => index % 2 === 0),
@@ -336,7 +348,7 @@ export function MarymountDetail({ onBack, backLabel = 'Events' }: EventDetailPro
               <h1 className="font-display text-4xl font-normal leading-tight text-[#111110] sm:text-5xl">
                 Marymount Men&apos;s Volleyball
               </h1>
-              <p className="mt-1.5 text-sm tracking-wide text-[#111110]/50">Season Coverage</p>
+              <p className="mt-1.5 text-sm tracking-wide text-[#111110]/50">2026-27 Season</p>
             </div>
 
             <div>
@@ -344,8 +356,7 @@ export function MarymountDetail({ onBack, backLabel = 'Events' }: EventDetailPro
                 About
               </p>
               <p className="text-sm leading-relaxed text-[#111110]/60">
-                Photography and video coverage of the Marymount Men&apos;s Volleyball program,
-                featuring Sights &amp; Sounds and a selected gallery of still images.
+                I&apos;m covering the full 2026-27 season for the Marymount Men&apos;s Volleyball program, the team I played on for three years. I photograph and film games and team moments, including Sights &amp; Sounds, a behind-the-scenes series built from that inside access. The program regularly shares my work on its social media channels.
               </p>
             </div>
 
@@ -356,6 +367,15 @@ export function MarymountDetail({ onBack, backLabel = 'Events' }: EventDetailPro
               <div className="space-y-2 text-sm">
                 <p className="text-[#111110]/70">
                   <span className="text-[#111110]/40">Role&nbsp;&nbsp;</span>Photography &amp; Video
+                </p>
+                <p className="text-[#111110]/70">
+                  <span className="text-[#111110]/40">Client&nbsp;&nbsp;</span>Marymount Men&apos;s Volleyball
+                </p>
+                <p className="text-[#111110]/70">
+                  <span className="text-[#111110]/40">Season&nbsp;&nbsp;</span>2026-27
+                </p>
+                <p className="text-[#111110]/70">
+                  <span className="text-[#111110]/40">Deliverables&nbsp;&nbsp;</span>Sights &amp; Sounds, game photography, social media content
                 </p>
               </div>
             </div>

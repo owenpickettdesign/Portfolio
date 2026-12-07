@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Snowflake } from 'lucide-react';
 
-const HERO_VIMEO_ID = '1240089356';
+const HERO_VIMEO_ID = '1253140897';
 
 export function Hero() {
   const [loaded, setLoaded] = useState(false);
@@ -11,14 +11,14 @@ export function Hero() {
     <div className="relative w-full overflow-hidden bg-black" style={{ height: '100dvh' }}>
       <iframe
         src={`https://player.vimeo.com/video/${HERO_VIMEO_ID}?background=1&autoplay=1&loop=1&muted=1&mute=1&volume=0`}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none"
         style={{
           width: 'max(100vw, calc(100dvh * 4 / 3))',
           height: 'max(100dvh, calc(100vw * 3 / 4))',
         }}
         frameBorder="0"
         allow="autoplay"
-        title="Dancing Dogs"
+        title="Snoopy at Marymount"
         onLoad={() => setTimeout(() => setLoaded(true), 1500)}
       />
 

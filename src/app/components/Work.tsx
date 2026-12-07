@@ -27,6 +27,7 @@ interface WorkProps {
   onNavigateDesign?: (id: number) => void;
   onNavigateEvent?: () => void;
   onNavigateVolleyball?: () => void;
+  onNavigateWhyMarymount?: () => void;
   initialCategory?: 'all' | 'video' | 'photo' | 'design';
 }
 
@@ -46,6 +47,24 @@ const videos = [
     description: 'Event coverage for Nick’s Turkey Trot.',
     role: 'Photography & Video',
     eventPage: true,
+  },
+  {
+    title: 'Snoopy at Marymount',
+    vimeoId: '1253140897',
+    thumbnail: 'https://i.vimeocdn.com/video/2234484575-0c613ed98c757e060da0bf41f2e0912d75681241a1ee70066924021beb4adb50-d_295x166?region=us',
+    playerAspectRatio: 'aspect-video',
+    description: 'A video created as part of the why.marymount digital campaign assigned in class.',
+    role: 'Video',
+    campaignPage: true,
+  },
+  {
+    title: 'The Beauty of Marymount',
+    vimeoId: '1253137798',
+    thumbnail: 'https://vumbnail.com/1253137798.jpg',
+    playerAspectRatio: 'aspect-video',
+    description: 'A video created as part of the why.marymount digital campaign assigned in class.',
+    role: 'Video',
+    campaignPage: true,
   },
   {
     title: 'Dancing Dogs',
@@ -199,6 +218,7 @@ export function Work({
   initialCategory = 'all',
   onNavigateEvent,
   onNavigateVolleyball,
+  onNavigateWhyMarymount,
 }: WorkProps) {
   const [selectedVideo, setSelectedVideo] = useState<(typeof videos)[number] | null>(null);
   const [selectedPhotoFolder, setSelectedPhotoFolder] = useState<
@@ -257,11 +277,13 @@ export function Work({
                 <button
                   key={video.vimeoId}
                   onClick={() =>
-                    video.eventPage
-                      ? onNavigateEvent?.()
-                      : video.volleyballPage
-                        ? onNavigateVolleyball?.()
-                        : setSelectedVideo(video)
+                    video.campaignPage
+                      ? onNavigateWhyMarymount?.()
+                      : video.eventPage
+                        ? onNavigateEvent?.()
+                        : video.volleyballPage
+                          ? onNavigateVolleyball?.()
+                          : setSelectedVideo(video)
                   }
                   className="group text-left"
                   aria-label={`View ${video.title}`}

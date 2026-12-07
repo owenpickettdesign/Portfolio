@@ -18,7 +18,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
 
   const onHero = currentPage === 'home';
   const navLinks: { id: Page; label: string }[] = [
-    { id: 'events',      label: 'Events' },
+    { id: 'events',      label: 'Event Coverage' },
     { id: 'video',       label: 'Video'  },
     { id: 'design',      label: 'Design' },
     { id: 'photography', label: 'Photo'  },
@@ -74,11 +74,11 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                 onClick={() => go(item.id)}
                 className={`text-sm font-normal leading-none transition-opacity duration-300 hover:opacity-40 ${onHero ? 'text-white' : 'text-ink'} ${
                   currentPage === item.id ||
-                  (item.id === 'video' && currentPage === 'videodetail') ||
+                  (item.id === 'video' && (currentPage === 'videodetail' || currentPage === 'whymarymount')) ||
                   (item.id === 'events' && currentPage === 'eventdetail') ||
                   (item.id === 'photography' && currentPage === 'photo') ||
                   (item.id === 'design' && currentPage === 'designdetail')
-                    ? 'line-through'
+                    ? 'underline underline-offset-4 decoration-1'
                     : ''
                 }`}
               >
@@ -123,7 +123,15 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.07 }}
                   onClick={() => go(item.id)}
-                  className="font-display text-5xl font-normal text-ink transition-opacity hover:opacity-40"
+                  className={`font-display text-5xl font-normal text-ink transition-opacity hover:opacity-40 ${
+                  currentPage === item.id ||
+                  (item.id === 'video' && (currentPage === 'videodetail' || currentPage === 'whymarymount')) ||
+                  (item.id === 'events' && currentPage === 'eventdetail') ||
+                  (item.id === 'photography' && currentPage === 'photo') ||
+                  (item.id === 'design' && currentPage === 'designdetail')
+                    ? 'underline underline-offset-4 decoration-1'
+                    : ''
+                }`}
                 >
                   {item.label}
                 </motion.button>

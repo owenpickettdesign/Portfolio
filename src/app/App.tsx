@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
@@ -10,6 +10,7 @@ import { PhotoDetail } from './components/PhotoDetail';
 import { VideoDetail } from './components/VideoDetail';
 import { DesignDetail } from './components/DesignDetail';
 import { Blog, EventCoverage, EventDetail, MarymountDetail } from './components/Blog';
+import { WhyMarymountDetail } from './components/WhyMarymount';
 import { SiteFooter } from './components/SiteFooter';
 
 export type Page =
@@ -26,7 +27,8 @@ export type Page =
   | 'project'
   | 'photo'
   | 'videodetail'
-  | 'designdetail';
+  | 'designdetail'
+  | 'whymarymount';
 
 type EventReturnPage = 'events' | 'photography' | 'video' | 'work';
 type EventProject = 'nick-turkey-trot' | 'marymount-volleyball';
@@ -65,6 +67,14 @@ function App() {
   const openVolleyballDetail = (returnPage: EventReturnPage) =>
     openEventDetail(returnPage, 'marymount-volleyball');
 
+  useEffect(() => {
+    document.title = page === 'events' || page === 'eventdetail'
+      ? 'Event Coverage'
+      : page === 'whymarymount'
+        ? 'Why.Marymount'
+        : 'Owen Pickett';
+  }, [page]);
+
   const eventBackLabel =
     eventReturnPage === 'photography' ||
     (eventReturnPage === 'work' && workReturnTab === 'photo')
@@ -72,7 +82,7 @@ function App() {
       : eventReturnPage === 'video' ||
           (eventReturnPage === 'work' && workReturnTab === 'video')
         ? 'Video'
-        : 'Events';
+        : 'Event Coverage';
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -87,9 +97,10 @@ function App() {
         >
           {page === 'home'        && <Hero />}
           {page === 'work'        && <Work onNavigateProject={(id) => navigate('project', id)} onNavigatePhoto={(id) => navigate('photo', id)} onNavigateVideo={(id) => navigate('videodetail', id)} onNavigateDesign={(id) => navigate('designdetail', id)} onNavigateEvent={() => openEventDetail('work')} onNavigateVolleyball={() => openVolleyballDetail('work')} initialCategory={workReturnTab} />}
-          {page === 'video'       && <Work initialCategory="video" onNavigateEvent={() => openEventDetail('video')} onNavigateVolleyball={() => openVolleyballDetail('video')} />}
+          {page === 'video'       && <Work initialCategory="video" onNavigateEvent={() => openEventDetail('video')} onNavigateVolleyball={() => openVolleyballDetail('video')} onNavigateWhyMarymount={() => navigate('whymarymount')} />}
           {page === 'events'      && <EventCoverage onNavigateEvent={() => openEventDetail('events')} onNavigateVolleyball={() => openVolleyballDetail('events')} />}
           {page === 'eventdetail' && (eventProject === 'marymount-volleyball' ? <MarymountDetail onBack={() => navigate(eventReturnPage, undefined, eventReturnPage === 'work')} backLabel={eventBackLabel} /> : <EventDetail onBack={() => navigate(eventReturnPage, undefined, eventReturnPage === 'work')} backLabel={eventBackLabel} />)}
+          {page === 'whymarymount' && <WhyMarymountDetail onBack={() => navigate('video')} />}
           {page === 'photography' && <Work initialCategory="photo" onNavigateEvent={() => openEventDetail('photography')} onNavigateVolleyball={() => openVolleyballDetail('photography')} />}
           {page === 'design'      && <Work initialCategory="design" />}
           {page === 'about'       && <About />}
