@@ -12,6 +12,14 @@ import volleyballPhoto7 from '../../imports/Marymount_Volleyball_07.jpg';
 import volleyballPhoto8 from '../../imports/Marymount_Volleyball_08.jpg';
 import volleyballPhoto9 from '../../imports/Marymount_Volleyball_09.jpg';
 import nickTurkeyTrotPhoto from '../../imports/Nicks_Turkey_Trot_01.jpg';
+import glenstonePhoto1 from '../../imports/Glenstone/DSC02556.jpg';
+import glenstonePhoto2 from '../../imports/Glenstone/DSC02543.jpg';
+import glenstonePhoto3 from '../../imports/Glenstone/DSC02555.jpg';
+import glenstonePhoto4 from '../../imports/Glenstone/DSC02567.jpg';
+import glenstonePhoto5 from '../../imports/Glenstone/DSC02568.jpg';
+import glenstonePhoto6 from '../../imports/Glenstone/DSC02576.jpg';
+import glenstonePhoto7 from '../../imports/Glenstone/DSC02579.jpg';
+import glenstonePhoto8 from '../../imports/Glenstone/DSC02596.jpg';
 
 interface WorkProps {
   onNavigateProject?: (id: number) => void;
@@ -165,6 +173,46 @@ const photoFolders = [
     eventPage: false,
     volleyballPage: true,
     photos: volleyballPhotos,
+  },
+  {
+    title: 'Glenstone',
+    layout: 'masonry',
+    eventPage: false,
+    volleyballPage: false,
+    photos: [
+      {
+        src: glenstonePhoto1,
+        alt: 'A visitor looking up between the curved walls of a sculpture at Glenstone',
+      },
+      {
+        src: glenstonePhoto2,
+        alt: 'Glenstone pavilions seen through trees and a sunlit meadow',
+      },
+      {
+        src: glenstonePhoto3,
+        alt: 'The curved rust-colored walls of a sculpture against a blue sky',
+      },
+      {
+        src: glenstonePhoto4,
+        alt: 'A woodland walkway leading to a pavilion entrance',
+      },
+      {
+        src: glenstonePhoto5,
+        alt: 'A wide view of the tree-lined walkway and pavilion entrance',
+      },
+      {
+        src: glenstonePhoto6,
+        alt: 'A flower-covered sculpture rising above a meadow',
+      },
+      {
+        src: glenstonePhoto7,
+        alt: 'A close view of a flower-covered sculpture against a blue sky',
+      },
+      {
+        src: glenstonePhoto8,
+        alt: 'A visitor walking beside a pavilion wall in a meadow',
+      },
+    ],
   },
 ];
 
