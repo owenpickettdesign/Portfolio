@@ -496,6 +496,36 @@ export function Blog() {
             </p>
           </div>
         </article>
+
+        <article className="mt-16 max-w-3xl border-t border-ink/10 pt-8">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-ink/45">Blog Entry #2</p>
+          <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-ink sm:text-4xl">
+            Fall Pre-season Concludes
+          </h2>
+          <div className="mt-6 space-y-5 text-base leading-7 text-ink/65">
+            <p>
+              Arguably more important than the actual season, the Fall Pre-Season plays a massively
+              important role in the outcome of a collegiate volleyball season. While some teams spend
+              their time endlessly drilling fundamentals, others focus on strengthening their team&apos;s
+              bond. Regardless of each team&apos;s focus, the end of fall ball often provides an accurate
+              picture of where teams stand against their rivals. For Marymount Men&apos;s Volleyball, the
+              conclusion of the fall season acted as a wake-up call.
+            </p>
+            <p>
+              The source of this wake-up call came at the conclusion of the Randolph-Macon Fall
+              Tournament. Falling short against not only RMC, but also Southern Virginia and Messiah,
+              two teams Marymount frequently competes with, the Saints finished the tournament with only
+              one win to their name. While many teams would have been visibly broken, the same
+              can&apos;t be said about the Saints.
+            </p>
+            <p>
+              In the weeks following the tournament, the players of the Men&apos;s Volleyball team have
+              been seen in the gym more than ever. Whether finding time for an extra workout or drilling
+              fundamentals after practice, it is clear the team is determined to flip the script that
+              fall ball has seemingly written.
+            </p>
+          </div>
+        </article>
       </div>
     </main>
   );
