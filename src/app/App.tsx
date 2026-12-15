@@ -12,6 +12,7 @@ import { DesignDetail } from './components/DesignDetail';
 import { Blog, EventCoverage, EventDetail, MarymountDetail } from './components/Blog';
 import { WhyMarymountDetail } from './components/WhyMarymount';
 import { SiteFooter } from './components/SiteFooter';
+import { useIsMobile } from './components/ui/use-mobile';
 
 export type Page =
   | 'home'
@@ -34,6 +35,7 @@ type EventReturnPage = 'events' | 'photography' | 'video' | 'work';
 type EventProject = 'nick-turkey-trot' | 'marymount-volleyball';
 
 function App() {
+  const isMobile = useIsMobile();
   const [page, setPage] = useState<Page>('home');
   const [projectId, setProjectId] = useState<number | null>(null);
   const [photoCollectionId, setPhotoCollectionId] = useState<number | null>(null);
@@ -90,10 +92,10 @@ function App() {
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={page === 'project' ? `project-${projectId}` : page === 'photo' ? `photo-${photoCollectionId}` : page === 'videodetail' ? `video-${videoCollectionId}` : page === 'designdetail' ? `design-${designCollectionId}` : page}
-          initial={{ opacity: 0 }}
+          initial={isMobile ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          exit={isMobile ? undefined : { opacity: 0 }}
+          transition={isMobile ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="min-h-screen"
         >
           {page === 'home'        && <Hero />}

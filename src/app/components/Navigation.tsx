@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Linkedin, Mail, Menu, Pencil, X } from 'lucide-react';
 import type { Page } from '../App';
+import { useIsMobile } from './ui/use-mobile';
 
 interface NavigationProps {
   currentPage: Page;
@@ -9,6 +10,7 @@ interface NavigationProps {
 }
 
 export function Navigation({ currentPage, onNavigate }: NavigationProps) {
+  const isMobile = useIsMobile();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -41,6 +43,52 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
     { id: 'photography', label: 'Photo'  },
     { id: 'about',       label: 'About'  },
   ];
+
+  const mobileMenu = menuOpen ? (
+    <motion.div
+      id="mobile-navigation"
+      initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+      animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+      exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-[100] flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-paper"
+    >
+      <button
+        onClick={() => setMenuOpen(false)}
+        className="absolute right-5 top-7 text-ink sm:right-8"
+        aria-label="Close menu"
+      >
+        <X className="w-5 h-5" />
+      </button>
+      <nav className="flex flex-col items-center gap-8">
+        {navLinks.map((item, i) => (
+          <motion.button
+            key={item.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{
+              delay: i * 0.055,
+              duration: 0.32,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            onClick={() => go(item.id)}
+            className={`font-display text-5xl font-normal text-ink transition-opacity hover:opacity-40 ${
+              currentPage === item.id ||
+              (item.id === 'video' && (currentPage === 'videodetail' || currentPage === 'whymarymount')) ||
+              (item.id === 'events' && currentPage === 'eventdetail') ||
+              (item.id === 'photography' && currentPage === 'photo') ||
+              (item.id === 'design' && currentPage === 'designdetail')
+                ? 'underline underline-offset-4 decoration-1'
+                : ''
+            }`}
+          >
+            {item.label}
+          </motion.button>
+        ))}
+      </nav>
+    </motion.div>
+  ) : null;
 
   return (
     <>
@@ -118,53 +166,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
       </nav>
 
       {/* Full-screen mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-paper"
-          >
-            <button
-              onClick={() => setMenuOpen(false)}
-              className="absolute right-5 top-7 text-ink sm:right-8"
-              aria-label="Close menu"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <nav className="flex flex-col items-center gap-8">
-              {navLinks.map((item, i) => (
-                <motion.button
-                  key={item.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{
-                    delay: i * 0.055,
-                    duration: 0.32,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  onClick={() => go(item.id)}
-                  className={`font-display text-5xl font-normal text-ink transition-opacity hover:opacity-40 ${
-                  currentPage === item.id ||
-                  (item.id === 'video' && (currentPage === 'videodetail' || currentPage === 'whymarymount')) ||
-                  (item.id === 'events' && currentPage === 'eventdetail') ||
-                  (item.id === 'photography' && currentPage === 'photo') ||
-                  (item.id === 'design' && currentPage === 'designdetail')
-                    ? 'underline underline-offset-4 decoration-1'
-                    : ''
-                }`}
-                >
-                  {item.label}
-                </motion.button>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isMobile ? mobileMenu : <AnimatePresence>{mobileMenu}</AnimatePresence>}
     </>
   );
 }
