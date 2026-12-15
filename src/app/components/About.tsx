@@ -10,33 +10,38 @@ const experience = [
       'Managed organic social content for Vitamix Commercial, developing posts from agency plans and scheduling through Sprout Social.',
       'Conducted market research and developed a two-week organic social and influencer plan for a product launch in a category new to Vitamix.',
       'Audited the brand’s YouTube channel and presented recommendations to leadership.',
+      'Independently requested access to social reporting tools to track content performance and inform future strategy.',
+      'Organized an intern lunch and launched an opportunity for interns to appear as talent in social media shoots.',
     ],
   },
   {
-    role: 'Graphic Design Intern',
-    organization: 'Marymount University Athletics',
-    dates: 'Aug 2025 — Present',
+    role: 'Photographer, Videographer & Graphic Designer',
+    organization: 'Marymount Athletic Teams',
+    dates: '2025 — Present',
     details: [
-      'Designed graphics for athletic teams, game promotions, and social media.',
-      'Collaborated with athletes and staff to maintain a consistent visual identity across platforms.',
+      'Produce photography, videography, and graphic design content for Marymount athletic teams, including Men’s Volleyball.',
+      'Capture and edit sports photography, promotional videos, and social media content highlighting athletes, team culture, and competition.',
+      'Collaborate with athletes and coaching staff to support team branding and audience engagement.',
     ],
   },
   {
     role: 'Content Creator',
-    organization: '@justasnowguy',
+    organization: '@justsnowguy',
     dates: 'Apr 2024 — Present',
     details: [
-      'Built and manage a mountaineering and outdoor content platform with more than 65,000 followers.',
-      'Produce, shoot, and edit short- and long-form video with custom sound design and color grading.',
+      'Independently built an outdoor adventure social media account to more than 65,000 followers through original content.',
+      'Plan, film, and edit short-form videos, incorporating storytelling, color grading, and sound design.',
+      'Use audience engagement and platform trends to guide content decisions.',
     ],
   },
   {
-    role: 'Freelance Graphic Designer',
-    organization: 'Berkshire Hathaway',
-    dates: 'Jan 2020 — 2023',
+    role: 'Freelance Photographer & Videographer',
+    organization: 'Independent',
+    dates: '2026 — Present',
     details: [
-      'Create promotional flyers, social graphics, and marketing materials for real estate listings.',
-      'Maintain consistent visual branding tailored to each listing and target audience.',
+      'Created and managed Why.Marymount, an independent social media campaign highlighting student experiences through original video content and digital storytelling.',
+      'Provided event photography and videography for the Nick Arrington Turkey Trot, delivering edited photos and a video recap.',
+      'Manage projects from planning and production through editing and final content delivery.',
     ],
   },
 ];
@@ -45,7 +50,13 @@ const skills = [
   'Adobe Premiere Pro',
   'Adobe Photoshop',
   'Adobe Illustrator',
+  'Adobe InDesign',
+  'Adobe Lightroom',
+  'DaVinci Resolve',
   'Video Editing',
+  'Photography',
+  'Color Grading',
+  'Sound Design',
   'Motion Graphics',
   'Branding & Marketing Design',
   'Social Media Strategy',
@@ -77,13 +88,14 @@ export function About() {
         <section className="py-14">
           <div className="max-w-3xl space-y-5 text-base leading-7 text-ink/70">
             <p>
-              I’m a graphic design senior at Marymount University with professional experience
-              in brand marketing, collegiate athletics, real estate, and social media content.
+              I’m a creative professional with experience spanning digital marketing, graphic design,
+              photography, videography, and content creation.
             </p>
             <p>
-              My work includes graphic design, video production, content strategy, and campaign
-              planning. I’m currently seeking full-time opportunities in graphic design,
-              marketing, or video editing.
+              I combine creative production skills with an understanding of branding and audience
+              engagement through corporate marketing, collegiate athletics, and independently growing
+              @justsnowguy to more than 65,000 followers. I’m open to opportunities in the DC Metro,
+              Cleveland/Akron, and Atlanta.
             </p>
           </div>
         </section>
@@ -114,9 +126,9 @@ export function About() {
           <h2 className="mb-6 text-xl font-normal text-ink">Education</h2>
           <p className="text-base font-medium text-ink">Marymount University</p>
           <p className="mt-2 text-base leading-7 text-ink/65">
-            B.A., Graphic and Media Design · 2023 — Present
+            B.A., Graphic and Media Design · Expected May 2027
             <br />
-            3.8 GPA · 6× Dean’s List
+            3.8 GPA · 7× Dean’s List
           </p>
         </section>
 
@@ -128,9 +140,8 @@ export function About() {
         <section className="border-t border-ink/10 py-12">
           <h2 className="mb-6 text-xl font-normal text-ink">Leadership</h2>
           <div className="space-y-2 text-base leading-7 text-ink/65">
-            <p>Men’s Volleyball Team Captain, Marymount University</p>
-            <p>Content Support, Marymount Men’s Golf & Volleyball</p>
-            <p>Assistant Coach, St. James Volleyball</p>
+            <p>Men’s Volleyball Team Captain, Marymount University · 2025–2026 Season</p>
+            <p>Assistant Volleyball Coach, The St. James · October 2026 — Present</p>
             <p>SaintsStrong Leadership Club</p>
           </div>
         </section>
