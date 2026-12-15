@@ -29,7 +29,10 @@ export function Hero() {
     };
 
     window.addEventListener('message', onMessage);
-    const fallbackTimer = window.setTimeout(() => setShowLoading(false), 5000);
+    const fallbackTimer = window.setTimeout(() => {
+      setPlayerReady(true);
+      setShowLoading(false);
+    }, 5000);
 
     return () => {
       window.removeEventListener('message', onMessage);

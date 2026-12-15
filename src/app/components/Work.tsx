@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { designCollections, type DesignCollection } from './DesignDetail';
 import { MagazineMockupGallery, MagazineReader } from './MagazineReader';
 import { ScrollCue } from './ScrollCue';
+import { LoadingImage } from './LoadingImage';
 import volleyballCoverPhoto from '../../imports/Marymount_Volleyball_00.jpg';
 import volleyballPhoto1 from '../../imports/Marymount_Volleyball_01.jpg';
 import volleyballPhoto2 from '../../imports/Marymount_Volleyball_02.jpg';
@@ -293,14 +294,13 @@ export function Work({
                   className="group text-left"
                   aria-label={`View ${video.title}`}
                 >
-                  <div className="aspect-video overflow-hidden bg-black">
-                    <img
+                  <LoadingImage
+                    containerClassName="aspect-video"
+                    className="h-full w-full object-cover group-hover:scale-[1.02]"
                       src={video.thumbnail}
                       alt=""
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                       loading="lazy"
                     />
-                  </div>
                   <div className="mt-3">
                     <h2 className="text-sm font-normal text-ink">{video.title}</h2>
                   </div>
@@ -330,13 +330,12 @@ export function Work({
                       : `Open ${folder.title} photo folder`
                   }
                 >
-                  <div className="aspect-[4/5] overflow-hidden bg-black">
-                    <img
+                  <LoadingImage
+                    containerClassName="aspect-[4/5]"
+                    className="h-full w-full object-cover group-hover:scale-[1.02]"
                       src={folder.photos[0].src}
                       alt={folder.photos[0].alt}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
-                  </div>
                   <h2 className="mt-3 text-sm font-normal text-ink">{folder.title}</h2>
                 </button>
               ))}
@@ -354,7 +353,7 @@ export function Work({
                   className="group text-left"
                   aria-label={`Open ${collection.title}`}
                 >
-                  <div className="aspect-[4/5] overflow-hidden bg-black">
+                  <div className="aspect-[4/5] overflow-hidden bg-white">
                     {collection.coverType === 'styled' ? (
                       <div
                         className="flex h-full w-full items-center justify-center border border-ink/10 px-8 text-center transition-transform duration-500 group-hover:scale-[1.01]"
@@ -368,14 +367,15 @@ export function Work({
                         </div>
                       </div>
                     ) : (
-                      <img
-                        src={collection.cover}
-                        alt={collection.title}
-                        className={`h-full w-full transition-transform duration-500 ${
+                      <LoadingImage
+                        containerClassName="h-full w-full"
+                        className={`h-full w-full ${
                           collection.id === 11
                             ? 'object-cover object-center'
                             : `object-cover object-center ${collection.id === 2 ? '' : 'group-hover:scale-[1.02]'}`
                         }`}
+                        src={collection.cover}
+                        alt={collection.title}
                         style={
                           collection.id === 2
                             ? { transform: 'scale(1.08)', transformOrigin: 'left center' }
