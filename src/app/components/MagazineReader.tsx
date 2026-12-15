@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, type PanInfo } from 'motion/react';
+import { motion, type PanInfo } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface MagazinePage {
   type: 'image' | 'pdf';
   src: string;
   alt: string;
+  aspectRatio?: 'portrait' | 'spread';
 }
 
 export function MagazineMockupGallery({
@@ -39,6 +40,7 @@ export function MagazineMockupGallery({
 interface MagazineReaderProps {
   pages: MagazinePage[];
   pageKind?: 'page' | 'spread';
+  fit?: 'cover' | 'contain';
 }
 
 const pageLabel = (index: number, count: number, pageKind: 'page' | 'spread') => {
@@ -48,24 +50,67 @@ const pageLabel = (index: number, count: number, pageKind: 'page' | 'spread') =>
   return `Page ${index}`;
 };
 
-export function MagazineReader({ pages, pageKind = 'page' }: MagazineReaderProps) {
+export function MagazineReader({ pages, pageKind = 'page', fit = 'cover' }: MagazineReaderProps) {
   const [pageIndex, setPageIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [loadedPages, setLoadedPages] = useState<Set<string>>(() => new Set());
+  const [failedPages, setFailedPages] = useState<Set<string>>(() => new Set());
   const canGoPrevious = pageIndex > 0;
   const canGoNext = pageIndex < pages.length - 1;
 
+  const markPageLoaded = useCallback((src: string) => {
+    setLoadedPages(current => {
+      if (current.has(src)) return current;
+      const next = new Set(current);
+      next.add(src);
+      return next;
+    });
+  }, []);
+
+  const markPageFailed = useCallback((src: string) => {
+    setFailedPages(current => {
+      if (current.has(src)) return current;
+      const next = new Set(current);
+      next.add(src);
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    pages.forEach(page => {
+      if (page.type !== 'image') {
+        markPageLoaded(page.src);
+        return;
+      }
+
+      const image = new Image();
+      image.src = page.src;
+      const loaded = () => {
+        if (!cancelled) markPageLoaded(page.src);
+      };
+      const failed = () => {
+        if (!cancelled) markPageFailed(page.src);
+      };
+
+      image.addEventListener('load', loaded, { once: true });
+      image.addEventListener('error', failed, { once: true });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [markPageFailed, markPageLoaded, pages]);
+
   const goToPage = (nextIndex: number) => {
-    setDirection(nextIndex > pageIndex ? 1 : -1);
     setPageIndex(nextIndex);
   };
 
   const previousPage = useCallback(() => {
-    setDirection(-1);
     setPageIndex(index => Math.max(0, index - 1));
   }, []);
 
   const nextPage = useCallback(() => {
-    setDirection(1);
     setPageIndex(index => Math.min(pages.length - 1, index + 1));
   }, [pages.length]);
 
@@ -85,7 +130,9 @@ export function MagazineReader({ pages, pageKind = 'page' }: MagazineReaderProps
   };
 
   const page = pages[pageIndex];
-  const isSpread = page.type === 'pdf';
+  const isSpread = page.type === 'pdf' || page.aspectRatio === 'spread';
+  const isPageLoaded = loadedPages.has(page.src);
+  const isPageFailed = failedPages.has(page.src);
 
   return (
     <div className="mx-auto w-full max-w-[920px]" aria-label="Magazine reader">
@@ -94,42 +141,63 @@ export function MagazineReader({ pages, pageKind = 'page' }: MagazineReaderProps
           isSpread ? 'min-h-[min(72svh,620px)] sm:min-h-[680px]' : 'min-h-[calc(68svh+2rem)] sm:min-h-[720px]'
         }`}
       >
-        <AnimatePresence initial={false} custom={direction} mode="wait">
-          <motion.div
-            key={page.src}
-            custom={direction}
-            initial={{ opacity: 0, x: direction * 80, rotateY: direction * 10 }}
-            animate={{ opacity: 1, x: 0, rotateY: 0 }}
-            exit={{ opacity: 0, x: direction * -80, rotateY: direction * -10 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.12}
-            onDragEnd={onDragEnd}
-            className={`relative cursor-grab active:cursor-grabbing ${
-              isSpread
-                ? 'aspect-[16/10] w-[min(88vw,880px)]'
-                : 'aspect-[11/17] h-[min(68svh,680px)] max-w-[78vw]'
-            }`}
-            style={{ perspective: 1400, touchAction: 'pan-y' }}
-          >
-            {page.type === 'image' ? (
+        <motion.div
+          key={page.src}
+          initial={pageIndex === 0 ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.12}
+          onDragEnd={onDragEnd}
+          className={`relative cursor-grab active:cursor-grabbing ${
+            isSpread
+              ? 'aspect-[16/10] w-[min(88vw,880px)]'
+              : 'aspect-[11/17] h-[min(68svh,680px)] max-w-[78vw]'
+          }`}
+          style={{ perspective: 1400, touchAction: 'pan-y' }}
+        >
+          {page.type === 'image' ? (
+            <>
+              {!isPageLoaded && !isPageFailed && (
+                <div
+                  className="absolute inset-0 flex items-center justify-center bg-paper"
+                  aria-live="polite"
+                >
+                  <span className="text-[9px] uppercase tracking-[0.16em] text-ink/35">
+                    Loading page
+                  </span>
+                </div>
+              )}
+              {isPageFailed && (
+                <div className="absolute inset-0 flex items-center justify-center bg-paper">
+                  <span className="text-[9px] uppercase tracking-[0.16em] text-ink/45">
+                    Unable to load page
+                  </span>
+                </div>
+              )}
               <img
                 src={page.src}
                 alt={page.alt}
-                className="block h-full w-full bg-[#eceae4] object-cover shadow-[0_18px_55px_rgba(17,17,16,0.16)]"
+                className={`block h-full w-full bg-[#eceae4] ${
+                  fit === 'contain' ? 'object-contain' : 'object-cover'
+                } shadow-[0_18px_55px_rgba(17,17,16,0.16)] ${
+                  isPageLoaded ? 'opacity-100' : 'opacity-0'
+                } transition-opacity duration-150`}
                 loading={pageIndex === 0 ? 'eager' : 'lazy'}
+                onLoad={() => markPageLoaded(page.src)}
+                onError={() => markPageFailed(page.src)}
                 draggable={false}
               />
-            ) : (
-              <iframe
-                src={`${page.src}#toolbar=0&navpanes=0&view=FitH`}
-                title={page.alt}
-                className="block h-full w-full border border-ink/10 bg-[#eceae4] shadow-[0_18px_55px_rgba(17,17,16,0.16)]"
-              />
-            )}
-          </motion.div>
-        </AnimatePresence>
+            </>
+          ) : (
+            <iframe
+              src={`${page.src}#toolbar=0&navpanes=0&view=FitH`}
+              title={page.alt}
+              className="block h-full w-full border border-ink/10 bg-[#eceae4] shadow-[0_18px_55px_rgba(17,17,16,0.16)]"
+            />
+          )}
+        </motion.div>
 
         <button
           type="button"

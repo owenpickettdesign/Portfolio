@@ -45,7 +45,7 @@ const videos = [
   {
     title: "Nick's Turkey Trot",
     vimeoId: '1252875064',
-    thumbnail: 'https://vumbnail.com/1252875064.jpg',
+    thumbnail: 'https://i.vimeocdn.com/video/2234150178-05f4753b327a6683cd6117fd914b06ba7346a294c302a62882d3619eebefe325-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-video',
     description: 'Event coverage for Nick’s Turkey Trot.',
     role: 'Photography & Video',
@@ -54,7 +54,7 @@ const videos = [
   {
     title: 'Snoopy at Marymount',
     vimeoId: '1253140897',
-    thumbnail: 'https://i.vimeocdn.com/video/2234484575-0c613ed98c757e060da0bf41f2e0912d75681241a1ee70066924021beb4adb50-d_295x166?region=us',
+    thumbnail: 'https://i.vimeocdn.com/video/2234484575-0c613ed98c757e060da0bf41f2e0912d75681241a1ee70066924021beb4adb50-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-video',
     description: 'A video created as part of the why.marymount digital campaign assigned in class.',
     role: 'Video',
@@ -63,7 +63,7 @@ const videos = [
   {
     title: 'The Beauty of Marymount',
     vimeoId: '1253137798',
-    thumbnail: 'https://vumbnail.com/1253137798.jpg',
+    thumbnail: 'https://i.vimeocdn.com/video/2234481418-c0493c9821ffcee6887f7e6b304aae997b86d3ce0d5b4f846b93bc1091728e4b-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-video',
     description: 'A video created as part of the why.marymount digital campaign assigned in class.',
     role: 'Video',
@@ -72,7 +72,7 @@ const videos = [
   {
     title: 'Dancing Dogs',
     vimeoId: '1240089356',
-    thumbnail: 'https://vumbnail.com/1240089356.jpg',
+    thumbnail: 'https://i.vimeocdn.com/video/2217810649-92b25374de6954d1fdb52a7489f39391dc59cdf6a3573215ca397dfb84e1a682-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-[4/3]',
     description:
       'A playful editing project inspired by recent Instagram trends, and a want to challenge myself with squeezing the most possible out of one small location.',
@@ -81,7 +81,7 @@ const videos = [
   {
     title: 'Sights & Sounds',
     vimeoId: '1240089441',
-    thumbnail: 'https://vumbnail.com/1240089441.jpg',
+    thumbnail: 'https://i.vimeocdn.com/video/2217810770-04b2250369901699186f575a75419c5b52fe3b87887bcd96ee9b202e3074883a-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-video',
     description:
       'A visual edit created for the Marymount Men\'s Volleyball team. Inspired by recent popularization in "Sights & Sounds" videos being produced by Division 1 football programs. ',
@@ -91,7 +91,7 @@ const videos = [
   {
     title: 'Short Hike',
     vimeoId: '1233082443',
-    thumbnail: 'https://vumbnail.com/1233082443.jpg',
+    thumbnail: 'https://i.vimeocdn.com/video/2208649434-b4d4405c6bf7fce85cab26a15f801c4594ef833f91b05028bc25934f8df5b691-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-video',
     description:
       'This project was a personal exploration of cinematic storytelling through the medium of still photography. Created as a “hike show” featuring my girlfriend and me, the edit utilizes a series of carefully composed still shots to simulate the flow and pacing of a video. The primary goal was to test the capabilities of my new Sony ZV-E10, allowing me to practice applying the compositional rules and visual techniques I’ve learned in school to a real-world narrative. By translating the principles of video editing into a static format, this piece serves as a foundational step in my journey to master visual storytelling, bridging the gap between photography and motion design as I continue to refine my craft.',
@@ -100,7 +100,7 @@ const videos = [
   {
     title: 'Viral @justnowguy Edit',
     vimeoId: '1240322806',
-    thumbnail: 'https://i.vimeocdn.com/video/2218103437-025da8c2d3c1d58c397ba8683a0c732e671ebef9de0ba79f3f19defa1c6f59a5-d_295x166?region=us',
+    thumbnail: 'https://i.vimeocdn.com/video/2218103437-025da8c2d3c1d58c397ba8683a0c732e671ebef9de0ba79f3f19defa1c6f59a5-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-[1218/576]',
     description:
       'Tiktok edit made for my account, @justasnowguy, that accumulated over 280k views & over 60k likes. ',
@@ -109,7 +109,7 @@ const videos = [
   {
     title: 'Viral @justnowguy Edit',
     vimeoId: '1245268906',
-    thumbnail: 'https://i.vimeocdn.com/video/2224330764-05a16bf362bf8bbc2ad6bf4c3e2e30e187d258e26ab287f88ada3729173c7163-d_295x166?region=us',
+    thumbnail: 'https://i.vimeocdn.com/video/2224330764-05a16bf362bf8bbc2ad6bf4c3e2e30e187d258e26ab287f88ada3729173c7163-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-video',
     description: 'Tiktok edit made for my account, @justasnowguy, that accumulated over 590k views & 85k likes.',
     role: 'Editing',
@@ -117,7 +117,7 @@ const videos = [
   {
     title: 'Viral @justnowguy Edit',
     vimeoId: '1240323551',
-    thumbnail: 'https://vumbnail.com/1240323551.jpg',
+    thumbnail: 'https://i.vimeocdn.com/video/2218104359-04db970468d8bff731121aef6c1649a4d1a9e98225150f30c0ef3cfe3aa81dfd-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-[1806/1080]',
     description:
       'Tiktok edit made for my account, @justasnowguy, that accumulated over 360k views & 70k likes.',
@@ -126,7 +126,7 @@ const videos = [
   {
     title: 'Free Capcut Challenge - LBMVB',
     vimeoId: '1148820470',
-    thumbnail: 'https://vumbnail.com/1148820470.jpg',
+    thumbnail: 'https://i.vimeocdn.com/video/2099168062-d95e1d069d57fc62ed02ce6c66c601ad5324aa7170e1e37d54d422542d0c79cd-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-[4/3]',
     description:
       'I often heard complaints about how expensive video editing has become, so I decided to test that narrative myself. I set a challenge to create a compelling edit for the Long Beach State volleyball team using only the free version of CapCut.\n\nThe goal was to see if I could produce “viral” quality work without a price tag, despite the software’s strict limitations. I had to navigate the absence of advanced features like full-screen masking, relying instead on basic rectangular and shape-based masking. I also had to work around the lack of professional color-grading tools and limited audio effects, forcing me to rely on creative timing, transitions, and sound design to keep the energy high.\n\nThe result exceeded expectations, garnering over 30k views and 3k likes, and proving that creativity matters more than the budget.',
@@ -135,7 +135,7 @@ const videos = [
   {
     title: 'Free Capcut Challenge - Yuto Horigome',
     vimeoId: '1148819547',
-    thumbnail: 'https://vumbnail.com/1148819547.jpg',
+    thumbnail: 'https://i.vimeocdn.com/video/2099166680-8fdc979405054e11aa3c0a076f7e721767dd953018546e1bb7c810bea6a5b954-d_1920x1080?region=us',
     playerAspectRatio: 'aspect-video',
     description:
       'I often heard complaints about how expensive professional video editing has become, so I set out to prove that high-impact storytelling doesn’t require a high budget. For this project, I created a dynamic edit of Yuto Horigone, one of the world’s top professional skateboarders, using only the free version of CapCut.\n\nThe challenge was to create an edit I was proud of while working without advanced features like full-screen masking, relying instead on basic rectangular and shape-based masking to create focus. I also had to compensate for the lack of professional color-grading tools and limited audio effects, forcing me to rely on creative timing, rhythmic cuts, and sound design to drive the energy of the video.\n\nWhile this edit didn’t aim for viral metrics, it stands as a successful demonstration of creative problem-solving. It proved that with the right approach, you can produce a video that does justice to elite athletic performance without spending a dime on software.',
@@ -310,7 +310,7 @@ export function Work({
           )}
 
           {initialCategory === 'photo' && (
-            <div className="mt-10 grid grid-cols-1 gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {photoFolders.map(folder => (
                 <button
                   key={folder.title}
@@ -330,7 +330,7 @@ export function Work({
                       : `Open ${folder.title} photo folder`
                   }
                 >
-                  <div className="aspect-[3/4] overflow-hidden bg-black">
+                  <div className="aspect-[4/5] overflow-hidden bg-black">
                     <img
                       src={folder.photos[0].src}
                       alt={folder.photos[0].alt}
@@ -344,7 +344,7 @@ export function Work({
           )}
 
           {initialCategory === 'design' && (
-            <div className="mt-10 grid grid-cols-1 gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {designCollections.map(collection => (
                 <button
                   key={collection.id}
@@ -354,7 +354,7 @@ export function Work({
                   className="group text-left"
                   aria-label={`Open ${collection.title}`}
                 >
-                  <div className="aspect-[3/4] overflow-hidden bg-black">
+                  <div className="aspect-[4/5] overflow-hidden bg-black">
                     {collection.coverType === 'styled' ? (
                       <div
                         className="flex h-full w-full items-center justify-center border border-ink/10 px-8 text-center transition-transform duration-500 group-hover:scale-[1.01]"
@@ -580,7 +580,7 @@ export function Work({
               </button>
             </div>
 
-            {selectedDesign.id === 11 ? (
+            {selectedDesign.id === 11 || selectedDesign.id === 12 ? (
               <div className="py-10">
                 <div className="mx-auto max-w-3xl">
                   <h2 className="text-xl font-normal text-ink">{selectedDesign.title}</h2>
@@ -624,10 +624,23 @@ export function Work({
                       </ul>
                     </div>
                   )}
+                  {selectedDesign.sourcePdf && (
+                    <a
+                      href={selectedDesign.sourcePdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-8 inline-flex items-center justify-center border border-ink/20 px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-ink/40"
+                    >
+                      Open original PDF
+                    </a>
+                  )}
                 </div>
 
                 <div className="mt-16 border-t border-ink/10 pt-10">
-                  <MagazineReader pages={selectedDesign.entries} />
+                  <MagazineReader
+                    pages={selectedDesign.entries}
+                    fit={selectedDesign.id === 12 ? 'contain' : 'cover'}
+                  />
                 </div>
               </div>
             ) : selectedDesign.id === 10 ? (

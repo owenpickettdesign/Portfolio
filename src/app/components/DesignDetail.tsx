@@ -28,6 +28,13 @@ import glenstoneMockup7 from '../../imports/Glenstone_Mockup_7.jpg';
 import glenstoneMockup8 from '../../imports/Glenstone_Mockup_8.jpg';
 import glenstoneMockupLast from '../../imports/Glenstone_Mockup_Last.jpg';
 import glenstoneMagazineMockup from '../../imports/Glenstone_Magazine_Mockup.png';
+import editorialPage1 from '../../imports/editorial/Editorial_Page_01.jpg';
+import editorialPage2 from '../../imports/editorial/Editorial_Page_02.jpg';
+import editorialPage3 from '../../imports/editorial/Editorial_Page_03.jpg';
+import editorialPage4 from '../../imports/editorial/Editorial_Page_04.jpg';
+import editorialPage5 from '../../imports/editorial/Editorial_Page_05.jpg';
+import editorialPage6 from '../../imports/editorial/Editorial_Page_06.jpg';
+import editorialPdf from '../../imports/editorial/Portfolio_in_Motion_Editorial.pdf';
 import { MagazineMockupGallery, MagazineReader } from './MagazineReader';
 import { ScrollCue } from './ScrollCue';
 
@@ -35,6 +42,7 @@ export interface DesignEntry {
   type: 'image' | 'pdf';
   src: string;
   alt: string;
+  aspectRatio?: 'portrait' | 'spread';
 }
 
 export interface DesignCollection {
@@ -46,6 +54,7 @@ export interface DesignCollection {
   coverStyle?: { bg: string; textColor: string };
   workItemIds: number[];
   entries: DesignEntry[];
+  sourcePdf?: string;
   info: {
     about?: string;
     year?: string;
@@ -57,6 +66,38 @@ export interface DesignCollection {
 }
 
 const designCollectionsBase: DesignCollection[] = [
+  {
+    id: 12,
+    title: 'Portfolio in Motion Editorial',
+    subtitle: 'Editorial Publication',
+    cover: editorialPage1,
+    coverType: 'image',
+    workItemIds: [],
+    sourcePdf: editorialPdf,
+    entries: [
+      { type: 'image', src: editorialPage1, alt: 'Portfolio in Motion editorial — Page 1' },
+      { type: 'image', src: editorialPage2, alt: 'Portfolio in Motion editorial — Page 2', aspectRatio: 'spread' },
+      { type: 'image', src: editorialPage3, alt: 'Portfolio in Motion editorial — Page 3', aspectRatio: 'spread' },
+      { type: 'image', src: editorialPage4, alt: 'Portfolio in Motion editorial — Page 4', aspectRatio: 'spread' },
+      { type: 'image', src: editorialPage5, alt: 'Portfolio in Motion editorial — Page 5', aspectRatio: 'spread' },
+      { type: 'image', src: editorialPage6, alt: 'Portfolio in Motion editorial — Page 6', aspectRatio: 'spread' },
+    ],
+    info: {
+      about: `Created a six-page editorial publication for Marymount University’s annual student-runway showcase, Portfolio in Motion. The layout combines long-form profiles, event coverage, and a full-bleed opening spread with a restrained typographic system that keeps the student stories and fashion imagery at the forefront.
+
+The publication covers the creative process from backstage preparation and student designers to the final runway presentation, pairing editorial storytelling with a structured image-led layout.`,
+      year: 'Fall 2026',
+      client: 'Marymount University',
+      role: 'Editorial & Publication Design',
+      highlights: [
+        'Designed a six-page editorial magazine for Portfolio in Motion.',
+        'Developed a consistent typographic hierarchy across profiles, features, and captions.',
+        'Integrated original photography, interviews, and long-form editorial copy.',
+        'Balanced full-bleed imagery with structured columns and generous white space.',
+        'Prepared a print-ready PDF and page-by-page presentation.',
+      ],
+    },
+  },
   {
     id: 11,
     title: 'Glenstone Sculpture Catalog',
@@ -202,10 +243,11 @@ Beyond design execution, I conducted consumer trend research and social listenin
 ];
 
 export const designCollections: DesignCollection[] = [
+  ...designCollectionsBase.filter(collection => collection.id === 12),
   ...designCollectionsBase.filter(collection => collection.id === 11),
   ...designCollectionsBase.filter(collection => collection.id === 3),
   ...designCollectionsBase.filter(collection => collection.id === 10),
-  ...designCollectionsBase.filter(collection => ![11, 3, 10].includes(collection.id)),
+  ...designCollectionsBase.filter(collection => ![11, 12, 3, 10].includes(collection.id)),
 ];
 
 // ─── Lightbox ─────────────────────────────────────────────────────────────────
@@ -399,13 +441,24 @@ export function DesignDetail({ collectionId, onBack }: DesignDetailProps) {
           <p className="text-sm text-[#111110]/70">{info.contact}</p>
         </div>
       )}
+
+      {collection.sourcePdf && (
+        <a
+          href={collection.sourcePdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center border border-[#111110]/20 px-4 py-2 text-[10px] tracking-[0.18em] uppercase text-[#111110] transition-colors hover:border-[#111110]/40"
+        >
+          Open original PDF
+        </a>
+      )}
     </motion.div>
   );
 
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
       <ScrollCue />
-      {collection.id === 11 ? (
+      {collection.id === 11 || collection.id === 12 ? (
         <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
           <div className="mx-auto max-w-[1200px]">
             {projectInfo}
@@ -415,7 +468,7 @@ export function DesignDetail({ collectionId, onBack }: DesignDetailProps) {
               transition={{ duration: 0.4, delay: 0.05 }}
               className="mt-16 border-t border-[#111110]/10 pt-10"
             >
-              <MagazineReader pages={entries} />
+              <MagazineReader pages={entries} fit={collection.id === 12 ? 'contain' : 'cover'} />
             </motion.div>
           </div>
         </div>

@@ -15,20 +15,6 @@ export function WhyMarymountDetail({ onBack }: WhyMarymountDetailProps) {
             <div>
               <div className="relative aspect-video w-full bg-black">
                 <iframe
-                  src="https://player.vimeo.com/video/1253137798?autopause=0&player_id=0&app_id=58479"
-                  className="absolute inset-0 h-full w-full"
-                  frameBorder="0"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  title="The Beauty of Marymount"
-                />
-              </div>
-              <p className="px-1 text-xs tracking-wide text-[#111110]/50">The Beauty of Marymount</p>
-            </div>
-            <div>
-              <div className="relative aspect-video w-full bg-black">
-                <iframe
                   src="https://player.vimeo.com/video/1253140897?autopause=0&player_id=0&app_id=58479"
                   className="absolute inset-0 h-full w-full"
                   frameBorder="0"
@@ -39,6 +25,20 @@ export function WhyMarymountDetail({ onBack }: WhyMarymountDetailProps) {
                 />
               </div>
               <p className="px-1 text-xs tracking-wide text-[#111110]/50">Snoopy at Marymount</p>
+            </div>
+            <div>
+              <div className="relative aspect-video w-full bg-black">
+                <iframe
+                  src="https://player.vimeo.com/video/1253137798?autopause=0&player_id=0&app_id=58479"
+                  className="absolute inset-0 h-full w-full"
+                  frameBorder="0"
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  title="The Beauty of Marymount"
+                />
+              </div>
+              <p className="px-1 text-xs tracking-wide text-[#111110]/50">The Beauty of Marymount</p>
             </div>
             <p className="px-1 text-xs tracking-wide text-[#111110]/50">Hidden Study Spots — Coming soon</p>
           </div>

@@ -51,7 +51,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
           <div className="flex items-center gap-3">
             <button
               onClick={() => go('home')}
-              className={`font-display text-2xl font-normal uppercase leading-none tracking-[0.04em] transition-colors duration-400 ${onHero ? 'text-white' : 'text-ink'}`}
+              className={`font-sans text-2xl font-medium uppercase leading-none tracking-[0.04em] transition-colors duration-400 ${onHero ? 'text-white' : 'text-ink'}`}
             >
               Owen Pickett
             </button>
