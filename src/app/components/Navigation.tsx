@@ -45,8 +45,12 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
   ];
 
   const mobileMenu = menuOpen ? (
-    <div
+    <motion.div
       id="mobile-navigation"
+      initial={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+      animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+      exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-[100] flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-paper"
     >
       <button
@@ -83,7 +87,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
           </motion.button>
         ))}
       </nav>
-    </div>
+    </motion.div>
   ) : null;
 
   return (
