@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { ScrollCue } from './ScrollCue';
 
 const links = [
   { label: 'Email', href: 'mailto:owentpickett@gmail.com', display: 'owentpickett@gmail.com' },
@@ -10,6 +11,7 @@ const links = [
 export function Contact() {
   return (
     <div className="min-h-screen bg-paper px-5 pb-32 pt-36 sm:px-8 lg:px-10 lg:pt-40">
+      <ScrollCue />
       <div className="max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

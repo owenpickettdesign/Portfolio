@@ -87,13 +87,14 @@ function App() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navigation currentPage={page} onNavigate={navigate} />
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={page === 'project' ? `project-${projectId}` : page === 'photo' ? `photo-${photoCollectionId}` : page === 'videodetail' ? `video-${videoCollectionId}` : page === 'designdetail' ? `design-${designCollectionId}` : page}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="min-h-screen"
         >
           {page === 'home'        && <Hero />}
           {page === 'work'        && <Work onNavigateProject={(id) => navigate('project', id)} onNavigatePhoto={(id) => navigate('photo', id)} onNavigateVideo={(id) => navigate('videodetail', id)} onNavigateDesign={(id) => navigate('designdetail', id)} onNavigateEvent={() => openEventDetail('work')} onNavigateVolleyball={() => openVolleyballDetail('work')} initialCategory={workReturnTab} />}

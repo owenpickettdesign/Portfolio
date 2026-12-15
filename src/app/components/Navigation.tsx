@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Linkedin, Mail, Menu, Pencil, X } from 'lucide-react';
 import type { Page } from '../App';
@@ -10,6 +10,23 @@ interface NavigationProps {
 
 export function Navigation({ currentPage, onNavigate }: NavigationProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [menuOpen]);
 
   const go = (page: Page) => {
     onNavigate(page);
@@ -92,6 +109,8 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
             onClick={() => setMenuOpen(true)}
             className={`transition-colors duration-400 md:hidden ${onHero ? 'text-white' : 'text-ink'}`}
             aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -102,11 +121,12 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper"
+            id="mobile-navigation"
+            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[100] flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-paper"
           >
             <button
               onClick={() => setMenuOpen(false)}
@@ -119,9 +139,14 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
               {navLinks.map((item, i) => (
                 <motion.button
                   key={item.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.07 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{
+                    delay: i * 0.055,
+                    duration: 0.32,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   onClick={() => go(item.id)}
                   className={`font-display text-5xl font-normal text-ink transition-opacity hover:opacity-40 ${
                   currentPage === item.id ||

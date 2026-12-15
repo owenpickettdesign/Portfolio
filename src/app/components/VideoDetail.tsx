@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Play } from 'lucide-react';
+import { ScrollCue } from './ScrollCue';
 
 export interface VideoEntry {
   vimeoId: string;
@@ -116,6 +117,7 @@ export function VideoDetail({ collectionId, onBack }: VideoDetailProps) {
 
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
+      <ScrollCue />
       <div className="px-6 sm:px-10 lg:px-16 pt-32 pb-24">
 
         <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-10 lg:gap-16 items-start">

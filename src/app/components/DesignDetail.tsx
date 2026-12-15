@@ -28,6 +28,8 @@ import glenstoneMockup7 from '../../imports/Glenstone_Mockup_7.jpg';
 import glenstoneMockup8 from '../../imports/Glenstone_Mockup_8.jpg';
 import glenstoneMockupLast from '../../imports/Glenstone_Mockup_Last.jpg';
 import glenstoneMagazineMockup from '../../imports/Glenstone_Magazine_Mockup.png';
+import { MagazineMockupGallery, MagazineReader } from './MagazineReader';
+import { ScrollCue } from './ScrollCue';
 
 export interface DesignEntry {
   type: 'image' | 'pdf';
@@ -63,14 +65,14 @@ const designCollectionsBase: DesignCollection[] = [
     coverType: 'image',
     workItemIds: [],
     entries: [
-      { type: 'image', src: glenstoneMockupLast, alt: 'Glenstone Outdoor Sculpture Catalog — Final spread' },
       { type: 'image', src: glenstoneMockupCover, alt: 'Glenstone Outdoor Sculpture Catalog — Cover spread' },
-      { type: 'image', src: glenstoneMockup3, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 1' },
-      { type: 'image', src: glenstoneMockup4, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 2' },
-      { type: 'image', src: glenstoneMockup5, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 3' },
-      { type: 'image', src: glenstoneMockup6, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 4' },
-      { type: 'image', src: glenstoneMockup7, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 5' },
-      { type: 'image', src: glenstoneMockup8, alt: 'Glenstone Outdoor Sculpture Catalog — Spread 6' },
+      { type: 'image', src: glenstoneMockup3, alt: 'Glenstone Outdoor Sculpture Catalog — Page 1' },
+      { type: 'image', src: glenstoneMockup4, alt: 'Glenstone Outdoor Sculpture Catalog — Page 2' },
+      { type: 'image', src: glenstoneMockup5, alt: 'Glenstone Outdoor Sculpture Catalog — Page 3' },
+      { type: 'image', src: glenstoneMockup6, alt: 'Glenstone Outdoor Sculpture Catalog — Page 4' },
+      { type: 'image', src: glenstoneMockup7, alt: 'Glenstone Outdoor Sculpture Catalog — Page 5' },
+      { type: 'image', src: glenstoneMockup8, alt: 'Glenstone Outdoor Sculpture Catalog — Page 6' },
+      { type: 'image', src: glenstoneMockupLast, alt: 'Glenstone Outdoor Sculpture Catalog — Back cover' },
     ],
     info: {
       about: `Designed an 8-page catalog for Glenstone Museum’s outdoor sculpture collection as a practical trail guide for visitors. The piece uses a disciplined typographic hierarchy and generous spacing to create a calm, architectural visual system consistent with Glenstone’s restrained identity.
@@ -305,7 +307,6 @@ interface DesignDetailProps {
 export function DesignDetail({ collectionId, onBack }: DesignDetailProps) {
   const collection = designCollections.find(c => c.id === collectionId);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [editorialPdfIndex, setEditorialPdfIndex] = useState(0);
 
   if (!collection) {
     return (
@@ -403,105 +404,41 @@ export function DesignDetail({ collectionId, onBack }: DesignDetailProps) {
 
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
+      <ScrollCue />
       {collection.id === 11 ? (
         <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+          <div className="mx-auto max-w-[1200px]">
+            {projectInfo}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.05 }}
-              className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+              className="mt-16 border-t border-[#111110]/10 pt-10"
             >
-              {entries.map((entry, index) => (
-                <button
-                  key={entry.src}
-                  type="button"
-                  onClick={() => setLightboxIndex(index)}
-                  className="block w-full overflow-hidden bg-[#eceae4] text-left"
-                  aria-label={`Open ${entry.alt}`}
-                >
-                  <img
-                    src={entry.src}
-                    alt={entry.alt}
-                    className="block h-auto w-full"
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                  />
-                </button>
-              ))}
+              <MagazineReader pages={entries} />
             </motion.div>
-            {projectInfo}
           </div>
         </div>
       ) : collection.id === 10 ? (
-        (() => {
-          const pdfEntries = entries.filter(entry => entry.type === 'pdf');
-          const mockupEntries = entries.filter(entry => entry.type === 'image');
-          const activePdf = pdfEntries[editorialPdfIndex];
-
-          return (
-            <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
-              <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.05 }}
-                >
-                  <div className="relative mb-10 overflow-hidden border border-[#111110]/10 bg-[#eceae4]">
-                    <iframe
-                      src={`${activePdf.src}#toolbar=0&navpanes=0&zoom=75`}
-                      title={activePdf.alt}
-                      className="block aspect-[16/10] w-full border-0"
-                    />
-                    {pdfEntries.length > 1 && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setEditorialPdfIndex(index => (index - 1 + pdfEntries.length) % pdfEntries.length)}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 border border-[#111110]/15 bg-[#f7f6f3]/95 p-2 text-[#111110]/60 transition-colors hover:text-[#111110]"
-                          aria-label="Previous spread"
-                        >
-                          <ChevronLeft className="h-5 w-5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditorialPdfIndex(index => (index + 1) % pdfEntries.length)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 border border-[#111110]/15 bg-[#f7f6f3]/95 p-2 text-[#111110]/60 transition-colors hover:text-[#111110]"
-                          aria-label="Next spread"
-                        >
-                          <ChevronRight className="h-5 w-5" />
-                        </button>
-                      </>
-                    )}
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#f7f6f3]/95 px-3 py-1 text-[9px] tracking-[0.18em] uppercase text-[#111110]/50">
-                      {collection.id === 11 ? 'Glenstone Catalog' : `Spread ${editorialPdfIndex + 1} / ${pdfEntries.length}`}
-                    </div>
-                  </div>
-
-                  <div className="space-y-5">
-                    {mockupEntries.map((entry, index) => (
-                      <button
-                        key={entry.src}
-                        type="button"
-                        onClick={() => setLightboxIndex(entries.indexOf(entry))}
-                        className="group block w-full overflow-hidden bg-[#eceae4] text-left"
-                        aria-label={`Open ${entry.alt}`}
-                      >
-                        <img
-                          src={entry.src}
-                          alt={entry.alt}
-                          className="block w-full transition-transform duration-700 group-hover:scale-[1.01]"
-                          loading={index === 0 ? 'eager' : 'lazy'}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                </motion.div>
-
-                {projectInfo}
-              </div>
-            </div>
-          );
-        })()
+        <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
+          <div className="mx-auto max-w-[1200px]">
+            {projectInfo}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.05 }}
+              className="mt-16 border-t border-[#111110]/10 pt-10"
+            >
+              <MagazineReader
+                pages={entries.filter(entry => entry.type === 'pdf')}
+                pageKind="spread"
+              />
+            </motion.div>
+            <MagazineMockupGallery
+              pages={entries.filter(entry => entry.type === 'image')}
+            />
+          </div>
+        </div>
       ) : isSingleEntry ? (
         <div className="px-6 pb-12 pt-32 sm:px-10 lg:px-12">
           <div className="mx-auto flex max-w-[1600px] flex-col items-center gap-10">

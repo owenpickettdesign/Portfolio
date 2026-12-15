@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { designCollections, type DesignCollection } from './DesignDetail';
+import { MagazineMockupGallery, MagazineReader } from './MagazineReader';
+import { ScrollCue } from './ScrollCue';
 import volleyballCoverPhoto from '../../imports/Marymount_Volleyball_00.jpg';
 import volleyballPhoto1 from '../../imports/Marymount_Volleyball_01.jpg';
 import volleyballPhoto2 from '../../imports/Marymount_Volleyball_02.jpg';
@@ -228,7 +230,6 @@ export function Work({
   >(null);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [selectedDesign, setSelectedDesign] = useState<DesignCollection | null>(null);
-  const [editorialPdfIndex, setEditorialPdfIndex] = useState(0);
 
   useEffect(() => {
     if (!selectedVideo && !selectedPhotoFolder && !selectedDesign) return;
@@ -253,14 +254,6 @@ export function Work({
             index === null ? null : (index + 1) % selectedPhotoFolder.photos.length,
           );
         }
-      } else if (selectedDesign?.id === 10) {
-        const pdfCount = selectedDesign.entries.filter(entry => entry.type === 'pdf').length;
-        if (event.key === 'ArrowLeft') {
-          setEditorialPdfIndex(index => (index - 1 + pdfCount) % pdfCount);
-        }
-        if (event.key === 'ArrowRight') {
-          setEditorialPdfIndex(index => (index + 1) % pdfCount);
-        }
       }
     };
 
@@ -277,6 +270,7 @@ export function Work({
   return (
     <>
       <main className="min-h-[calc(100vh-5rem)] px-5 pb-32 pt-36 sm:px-8 lg:px-10 lg:pt-40">
+        <ScrollCue />
         <div className="border-t border-ink/10 pt-5">
           <p className="text-[10px] uppercase tracking-[0.16em] text-ink/45">
             {sectionNames[initialCategory]}
@@ -355,7 +349,6 @@ export function Work({
                 <button
                   key={collection.id}
                   onClick={() => {
-                    setEditorialPdfIndex(0);
                     setSelectedDesign(collection);
                   }}
                   className="group text-left"
@@ -569,11 +562,12 @@ export function Work({
 
       {selectedDesign && (
         <div
-          className="fixed inset-0 z-[200] overflow-y-auto bg-paper"
+          className="fixed inset-0 z-[200] h-[100dvh] overflow-y-auto overscroll-contain bg-paper"
           role="dialog"
           aria-modal="true"
           aria-label={selectedDesign.title}
         >
+          <ScrollCue withinDialog />
           <div className="min-h-full px-5 py-6 sm:px-8 lg:px-10">
             <div className="flex items-center justify-between border-b border-ink/10 pb-5">
               <p className="text-sm text-ink">{selectedDesign.title}</p>
@@ -587,20 +581,8 @@ export function Work({
             </div>
 
             {selectedDesign.id === 11 ? (
-              <div className="grid gap-10 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)] lg:items-start lg:gap-14">
-                <div className="mx-auto grid w-full max-w-[820px] grid-cols-1 gap-3 sm:grid-cols-2">
-                  {selectedDesign.entries.map(entry => (
-                    <img
-                      key={entry.src}
-                      src={entry.src}
-                      alt={entry.alt}
-                      className="block h-auto w-full"
-                      loading="lazy"
-                    />
-                  ))}
-                </div>
-
-                <div className="max-w-md lg:sticky lg:top-10">
+              <div className="py-10">
+                <div className="mx-auto max-w-3xl">
                   <h2 className="text-xl font-normal text-ink">{selectedDesign.title}</h2>
                   {selectedDesign.subtitle && (
                     <p className="mt-1 text-sm text-ink/45">{selectedDesign.subtitle}</p>
@@ -617,6 +599,12 @@ export function Work({
                         <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.year}</p>
                       </div>
                     )}
+                    {selectedDesign.info.client && (
+                      <div>
+                        <p className="text-xs text-ink/40">Client</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.client}</p>
+                      </div>
+                    )}
                     {selectedDesign.info.role && (
                       <div>
                         <p className="text-xs text-ink/40">Role</p>
@@ -624,66 +612,27 @@ export function Work({
                       </div>
                     )}
                   </div>
+                  {selectedDesign.info.highlights && selectedDesign.info.highlights.length > 0 && (
+                    <div className="mt-8 border-t border-ink/10 pt-5">
+                      <p className="text-xs text-ink/40">Highlights</p>
+                      <ul className="mt-3 space-y-2">
+                        {selectedDesign.info.highlights.map(highlight => (
+                          <li key={highlight} className="text-sm leading-6 text-ink/65">
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-16 border-t border-ink/10 pt-10">
+                  <MagazineReader pages={selectedDesign.entries} />
                 </div>
               </div>
             ) : selectedDesign.id === 10 ? (
-              <div className="grid gap-10 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)] lg:items-start lg:gap-14">
-                {(() => {
-                  const pdfEntries = selectedDesign.entries.filter(entry => entry.type === 'pdf');
-                  const mockupEntries = selectedDesign.entries.filter(entry => entry.type === 'image');
-                  const activePdf = pdfEntries[editorialPdfIndex];
-
-                  return (
-                    <>
-                      <div>
-                        <div className="relative mx-auto aspect-video w-[82%] max-w-[820px] overflow-hidden bg-[#eceae4]">
-                          <iframe
-                            src={`${activePdf.src}#toolbar=0&navpanes=0&zoom=75`}
-                            title={activePdf.alt}
-                            className="absolute inset-0 h-full w-full border-0"
-                          />
-                          {pdfEntries.length > 1 && (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() => setEditorialPdfIndex(index => (index - 1 + pdfEntries.length) % pdfEntries.length)}
-                                className="absolute left-3 top-1/2 z-10 -translate-y-1/2 border border-ink/15 bg-paper/95 p-2 text-ink/60 transition-colors hover:text-ink"
-                                aria-label="Previous PDF"
-                              >
-                                <ChevronLeft className="h-5 w-5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setEditorialPdfIndex(index => (index + 1) % pdfEntries.length)}
-                                className="absolute right-3 top-1/2 z-10 -translate-y-1/2 border border-ink/15 bg-paper/95 p-2 text-ink/60 transition-colors hover:text-ink"
-                                aria-label="Next PDF"
-                              >
-                                <ChevronRight className="h-5 w-5" />
-                              </button>
-                            </>
-                          )}
-                        </div>
-                        <p className="mx-auto w-[82%] max-w-[820px] pt-2 text-xs tracking-wide text-ink/50">
-                          {selectedDesign.id === 11 ? 'Glenstone Catalog' : `Editorial Spread ${editorialPdfIndex + 1} / ${pdfEntries.length}`}
-                        </p>
-
-                        <div className="mx-auto flex w-[82%] max-w-[820px] flex-col gap-3 pt-2">
-                          {mockupEntries.map(entry => (
-                            <img
-                              key={entry.src}
-                              src={entry.src}
-                              alt={entry.alt}
-                              className="block h-auto w-full"
-                              loading="lazy"
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </>
-                  );
-                })()}
-
-                <div className="max-w-md lg:sticky lg:top-10">
+              <div className="py-10">
+                <div className="mx-auto max-w-3xl">
                   <h2 className="text-xl font-normal text-ink">{selectedDesign.title}</h2>
                   {selectedDesign.subtitle && (
                     <p className="mt-1 text-sm text-ink/45">{selectedDesign.subtitle}</p>
@@ -700,6 +649,12 @@ export function Work({
                         <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.year}</p>
                       </div>
                     )}
+                    {selectedDesign.info.client && (
+                      <div>
+                        <p className="text-xs text-ink/40">Client</p>
+                        <p className="mt-1 text-sm text-ink/65">{selectedDesign.info.client}</p>
+                      </div>
+                    )}
                     {selectedDesign.info.role && (
                       <div>
                         <p className="text-xs text-ink/40">Role</p>
@@ -707,7 +662,29 @@ export function Work({
                       </div>
                     )}
                   </div>
+                  {selectedDesign.info.highlights && selectedDesign.info.highlights.length > 0 && (
+                    <div className="mt-8 border-t border-ink/10 pt-5">
+                      <p className="text-xs text-ink/40">Highlights</p>
+                      <ul className="mt-3 space-y-2">
+                        {selectedDesign.info.highlights.map(highlight => (
+                          <li key={highlight} className="text-sm leading-6 text-ink/65">
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
+
+                <div className="mt-16 border-t border-ink/10 pt-10">
+                  <MagazineReader
+                    pages={selectedDesign.entries.filter(entry => entry.type === 'pdf')}
+                    pageKind="spread"
+                  />
+                </div>
+                <MagazineMockupGallery
+                  pages={selectedDesign.entries.filter(entry => entry.type === 'image')}
+                />
               </div>
             ) : (
               <div

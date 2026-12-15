@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import resumePdf from '../../imports/Owen_Pickett_Resume.pdf';
+import { ScrollCue } from './ScrollCue';
 
 const experience = [
   {
@@ -73,6 +74,7 @@ export function About() {
       transition={{ duration: 0.3 }}
       className="min-h-screen bg-paper px-5 pb-32 pt-36 sm:px-8 lg:px-10 lg:pt-40"
     >
+      <ScrollCue />
       <div className="mx-auto max-w-4xl">
         <div className="flex items-center justify-between border-b border-ink/10 pb-5">
           <p className="text-base text-ink">About</p>

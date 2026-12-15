@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ScrollCue } from './ScrollCue';
 
 // ─── Project data ─────────────────────────────────────────────────────────────
 // Fill in your real content — every field marked "TODO" is a placeholder.
@@ -115,6 +116,7 @@ export function ProjectDetail({ projectId, onBack }: ProjectDetailProps) {
 
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
+      <ScrollCue />
 
       {/* Hero video — full width, sits below the fixed nav */}
       <div className="pt-[72px]">

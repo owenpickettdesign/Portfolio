@@ -10,6 +10,7 @@ import nickTurkeyTrotPhoto7 from '../../imports/Nicks_Turkey_Trot/DSC03715.jpg';
 import nickTurkeyTrotPhoto8 from '../../imports/Nicks_Turkey_Trot/DSC03514.jpg';
 import nickTurkeyTrotPhoto9 from '../../imports/Nicks_Turkey_Trot/DSC03106.jpg';
 import { volleyballPhotos } from './Work';
+import { ScrollCue } from './ScrollCue';
 
 interface EventDetailProps {
   onBack: () => void;
@@ -25,6 +26,7 @@ export function EventCoverage({
 }) {
   return (
     <main className="min-h-[calc(100vh-5rem)] px-5 pb-32 pt-36 sm:px-8 lg:px-10 lg:pt-40">
+      <ScrollCue />
       <div className="w-full border-t border-ink/10 pt-5">
         <h1 className="font-display text-5xl font-normal text-ink sm:text-6xl">
           Event Coverage
@@ -113,6 +115,7 @@ export function EventDetail({ onBack, backLabel = 'Event Coverage' }: EventDetai
 
   return (
     <div className="min-h-screen bg-[#f7f6f3]">
+      <ScrollCue />
       <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div className="space-y-2">
@@ -292,6 +295,7 @@ export function MarymountDetail({ onBack, backLabel = 'Event Coverage' }: EventD
 
   return (
     <div className="min-h-screen bg-[#f7f6f3]">
+      <ScrollCue />
       <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div className="space-y-2">
@@ -453,6 +457,7 @@ export function MarymountDetail({ onBack, backLabel = 'Event Coverage' }: EventD
 export function Blog() {
   return (
     <main className="min-h-[calc(100vh-5rem)] px-5 pb-32 pt-36 sm:px-8 lg:px-10 lg:pt-40">
+      <ScrollCue />
       <div className="mx-auto w-full max-w-[1200px] border-t border-ink/10 pt-5">
         <p className="text-[10px] uppercase tracking-[0.16em] text-ink/45">COMM-315 Blog</p>
         <h1 className="mt-10 font-display text-5xl font-normal text-ink sm:text-6xl">

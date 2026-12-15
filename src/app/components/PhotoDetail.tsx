@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ScrollCue } from './ScrollCue';
 import dsc00952 from '../../imports/DSC00952.webp';
 import dsc00968 from '../../imports/DSC00968.webp';
 import dsc00049 from '../../imports/DSC00049.webp';
@@ -140,6 +141,7 @@ export function PhotoDetail({ collectionId, onBack }: PhotoDetailProps) {
 
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
+      <ScrollCue />
       <div className="px-6 sm:px-10 lg:px-16 pt-32 pb-24">
 
         {/* Two-column: photos left, info right */}

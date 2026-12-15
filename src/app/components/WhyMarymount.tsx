@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import { ScrollCue } from './ScrollCue';
 
 interface WhyMarymountDetailProps {
   onBack: () => void;
@@ -7,6 +8,7 @@ interface WhyMarymountDetailProps {
 export function WhyMarymountDetail({ onBack }: WhyMarymountDetailProps) {
   return (
     <div className="min-h-screen bg-[#f7f6f3]">
+      <ScrollCue />
       <div className="px-6 pb-24 pt-32 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div className="space-y-4">
